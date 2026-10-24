@@ -1,1 +1,6 @@
 *.xlsx
+# Private source mappings and generated sheet exports
+/output/
+/site_name_map.csv
+/.venv/
+__pycache__/

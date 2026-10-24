@@ -1,13 +1,11 @@
-'''
-#TODO
-When we migrate to Pretty Names, then I don't think anything needs to change here but probably 
-something will...
-'''
+"""Export canonical public tables and private extractor source mappings."""
+import argparse
 import io
 import os
 import re
 import shutil
 from datetime import date, datetime
+from pathlib import Path
 
 import pandas as pd
 import requests
@@ -94,15 +92,13 @@ def validate_breeding_data(df: pd.DataFrame):
     # Phase 1: Row-by-Row validation
     for _, row in df.iterrows():
         site = row.get("site", "")
-        old_site = row.get("old_site", "")
 
         site_str = str(site).strip() if pd.notna(site) else ""
-        old_site_str = str(old_site).strip() if pd.notna(old_site) else ""
 
         year_str = None
 
-        # 1. Site and old_site checks
-        for col, s_val in [("site", site_str), ("old_site", old_site_str)]:
+        # 1. Canonical sheet label checks (the sheet may include a pulse suffix)
+        for col, s_val in [("site", site_str)]:
             if not s_val:
                 report_error(site_str, col, s_val, "Value can not be empty")
                 continue
@@ -350,7 +346,7 @@ def get_data_from_site_info_sheet()->pd.DataFrame:
     df["Pretty Site Name"] = df["Pretty Site Name"].astype(str).str.strip()
     df["Name"] = df["Name"].astype(str).str.strip()
     
-    return filtered_df
+    return df[df["Skip"].str.upper() != "Y"].copy()
 
 
 def transform_date(val: str, YYYYMMDD_format: bool = True) -> str:
@@ -516,10 +512,13 @@ def convert_data_to_all_format(df: pd.DataFrame, YYYYMMDD_format: bool = True) -
     return out_df
 
 
-def save_csv_to_extractors(df: pd.DataFrame, csv_filename: str):
+def save_csv_to_extractors(df: pd.DataFrame, csv_filename: str, *, copy_to_projects: bool = True):
     csv_path = OUTPUT_DIR / csv_filename
     df.to_csv(csv_path, index=False)
     print(f"Successfully created '{csv_path}'")
+
+    if not copy_to_projects:
+        return
 
     # Save to PMJ Extractor
     pmj_dest = os.path.join(PMJ_EXTRACTOR_PATH, os.path.basename(csv_filename))
@@ -532,7 +531,17 @@ def save_csv_to_extractors(df: pd.DataFrame, csv_filename: str):
     print(f"Copied '{csv_path}' to '{hbc_dest}'")
 
 
-def create_and_save_site_name_map(site_info_df: pd.DataFrame):
+def validate_site_identity(frame):
+    """Validate public names while keeping source names in private maps only."""
+    for column in ("Id", "Pretty Site Name"):
+        values = frame[column].fillna("").astype(str).str.strip()
+        if values.eq("").any() or values.duplicated().any():
+            raise ValueError(f"Site map requires unique, nonblank {column}")
+    if frame["Pretty Site Name"].str.contains(r"\s+[Pp]\d+$", regex=True).any():
+        raise ValueError("Canonical site names must not contain pulse suffixes")
+
+
+def create_and_save_site_name_map(site_info_df: pd.DataFrame, *, copy_to_projects: bool = True):
     '''
     The site_name_map is used by the Extractor scripts to rename the
     old sites to the new, public-facing names.
@@ -540,13 +549,14 @@ def create_and_save_site_name_map(site_info_df: pd.DataFrame):
     It also contains the PMJ jobs that were used for each site so that the 
     PMJ Extractor knows which results to pull.
     '''
+    validate_site_identity(site_info_df)
     site_name_map = site_info_df.copy()
     # Keep only the columns we need
     site_name_map = site_name_map[["Id", "Name", "Pretty Site Name"] 
                    + [col for col in site_name_map.columns if col.startswith("PMJ")]]
 
     # Save to CSV and copy to the extractor paths
-    save_csv_to_extractors(site_name_map, SITE_NAME_MAP_FILENAME)
+    save_csv_to_extractors(site_name_map, SITE_NAME_MAP_FILENAME, copy_to_projects=copy_to_projects)
 
 
 def create_and_save_new_all_file_for_compatibility(
@@ -695,7 +705,7 @@ def clean(value: object) -> str:
 
 COLONY_SIZE_PASSTHROUGH = {"NEED", "ND", "No Colony", "Unknown"}
 INT_RE = re.compile(r"^\d+$")
-RANGE_RE = re.compile(r"^(\d+)\s*[-–—]\s*(\d+)$")  # Handles hyphen, en-dash, em-dash
+RANGE_RE = re.compile(r"^(\d+)\s*[-â€“â€”]\s*(\d+)$")  # Handles hyphen, en-dash, em-dash
 
 
 def parse_colony_size_metric(val: str) -> str:
@@ -750,17 +760,19 @@ def parse_distance_to_colony_metric(val: str) -> str:
 
 
 
-def create_and_save_breeding_dates(site_info_df: pd.DataFrame, data_df: pd.DataFrame):
+def build_public_tables(site_info_df: pd.DataFrame, data_df: pd.DataFrame):
+    """Build public tables without copying files or changing accepted values."""
+    validate_site_identity(site_info_df)
     # Implementation for creating breeding_dates.csv
     # Keep only the columns we need
     site_info_cols_needed = [
-        "Id", "Name", "Pretty Site Name", 
+        "Id", "Pretty Site Name",
         "First Recording", "Last Recording", 
         "Distance to Colony", "Approx Colony Size", 
         "Substrate", "Altitude", "Latitude", "Longitude"
     ]
     data_cols_needed = [
-        "site", "old_site", 
+        "site",
         "breeding_type", "outcome", 
         "ps_onset", "inc_onset", "brood_onset", "flgd_onset", "dispersal", 
         "abandon","partial_abandon"
@@ -795,13 +807,7 @@ def create_and_save_breeding_dates(site_info_df: pd.DataFrame, data_df: pd.DataF
         "Longitude": "longitude",
     }
     metadata_df = metadata_df.rename(columns=metadata_col_map)
-    #This should be the same string as is encoded in the parquet folder name
-    #     site=2017%20Rush%20Ranch
-    metadata_df["evidence_site"] = metadata_df["Name"]
-    # metadata_df["evidence_site"] = (
-    #     "site=" + metadata_df["Name"].str.replace(" ", "%20", regex=False)
-    # )
-    metadata_df = metadata_df.drop(columns=["Name"])
+
     
     result_col_map = {
         "site" : "pretty_site_name",
@@ -823,13 +829,13 @@ def create_and_save_breeding_dates(site_info_df: pd.DataFrame, data_df: pd.DataF
     # r" p\d+$" looks for a space, a 'p', and digits at the very end of the string
     # "2017 Rush Ranch p1" -> "2017 Rush Ranch"
     # "2018 Iron Point" -> "2018 Iron Point" (unchanged because regex doesn't match)
-    result_df["base_site_name"] = result_df["pretty_site_name"].str.replace(r" P\d+$", "", regex=True)
+    result_df["base_site_name"] = result_df["pretty_site_name"].str.replace(r" [Pp]\d+$", "", regex=True)
 
     # Extract the 'P' and numbers at the end of the string, and fill misses with ""
     result_df["pulse"] = (
         result_df["pretty_site_name"]
         .str.extract(r" ([Pp]\d+)$", expand=False)
-        .fillna("")
+        .fillna("").str.upper()
     )
 
     # 2. Merge the site info data into the results using that base name
@@ -838,7 +844,7 @@ def create_and_save_breeding_dates(site_info_df: pd.DataFrame, data_df: pd.DataF
         site_id_df,
         left_on="base_site_name",
         right_on="site",
-        how="left"
+        how="left", validate="many_to_one"
     )
     # Also make the breeding dates, which I'm not sure we will need in the end but that has all the data in it
     breeding_data_df = pd.merge(
@@ -846,8 +852,12 @@ def create_and_save_breeding_dates(site_info_df: pd.DataFrame, data_df: pd.DataF
         metadata_df,
         left_on="base_site_name",
         right_on="site",
-        how="left"
+        how="left", validate="many_to_one"
     )
+    if accepted_chronology_df["id"].isna().any():
+        raise ValueError("Accepted chronology contains a site absent from site metadata")
+    if accepted_chronology_df.duplicated(["id", "pulse"]).any():
+        raise ValueError("Accepted chronology contains duplicate id/pulse keys")
 
     # 3. Drop the temporary mapping columns
     accepted_chronology_df = accepted_chronology_df.drop(columns=["base_site_name", "pretty_site_name"])
@@ -858,8 +868,9 @@ def create_and_save_breeding_dates(site_info_df: pd.DataFrame, data_df: pd.DataF
         "pretty_site_name": "site",
     }
     breeding_data_df = breeding_data_df.rename(columns=breeding_data_col_map)
+    breeding_data_df["site"] = breeding_data_df["base_site_name"]
     breeding_data_cols = [
-        "id", "site", "base_site_name", "old_site", "pulse",
+        "id", "site", "pulse",
         "breeding_type", "outcome", 
         "settlement_start", "incubation_onset", "brooding_onset", "fledging_onset", "fledgling_dispersal", 
         "abandon_date", "partial_abandon_date",
@@ -871,7 +882,7 @@ def create_and_save_breeding_dates(site_info_df: pd.DataFrame, data_df: pd.DataF
     breeding_data_df = breeding_data_df[breeding_data_cols].copy()
 
     accepted_chronology_cols = [
-        "id", "site", "old_site", "pulse",
+        "id", "site", "pulse",
         "breeding_type", "outcome", 
         "settlement_start", "incubation_onset", "brooding_onset", "fledging_onset", "fledgling_dispersal", 
         "abandon_date", "partial_abandon_date",
@@ -879,7 +890,7 @@ def create_and_save_breeding_dates(site_info_df: pd.DataFrame, data_df: pd.DataF
     accepted_chronology_df = accepted_chronology_df[accepted_chronology_cols].copy()
 
     metadata_cols = [
-        "id", "site", "evidence_site",
+        "id", "site",
         "first_recording", "last_recording", 
         "distance_to_colony", "approx_colony_size", 
         "altitude", "latitude", "longitude",
@@ -893,34 +904,41 @@ def create_and_save_breeding_dates(site_info_df: pd.DataFrame, data_df: pd.DataF
         "trbl_site_metadata.csv": metadata_df,
         "trbl_accepted_chronology.csv": accepted_chronology_df
     }
+    return file_map
+
+
+def create_and_save_breeding_dates(site_info_df, data_df, *, reviewer_dir=TRBL_REVIEWER_DIR):
+    file_map = build_public_tables(site_info_df, data_df)
     for file_name, df in file_map.items():
         file_path = OUTPUT_DIR / file_name
         save_csv_with_retry(df, file_path, share=False)
-        shutil.copy(file_path, TRBL_REVIEWER_DIR)
-        print(f"Copied '{file_path}' to '{TRBL_REVIEWER_DIR}'")
+        if reviewer_dir is not None:
+            shutil.copy(file_path, reviewer_dir)
+            print(f"Copied '{file_path}' to '{reviewer_dir}'")
 
     return
 
 
-if __name__ == "__main__":
+def main():
+    global OUTPUT_DIR
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--output-dir", type=Path, default=OUTPUT_DIR)
+    parser.add_argument("--no-copy", action="store_true", help="Write locally without copying into other projects")
+    parser.add_argument("--compatibility-exports", action="store_true", help="Also write the private Summarizer All files")
+    args = parser.parse_args()
+    OUTPUT_DIR = args.output_dir.resolve()
+    OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
     site_info_df = get_data_from_site_info_sheet()
     data_df = get_data_from_main_sheet(site_info_df)
     validate_breeding_data(data_df)
+    create_and_save_site_name_map(site_info_df, copy_to_projects=not args.no_copy)
+    create_and_save_breeding_dates(site_info_df, data_df, reviewer_dir=None if args.no_copy else TRBL_REVIEWER_DIR)
+    if args.compatibility_exports:
+        if args.no_copy:
+            raise ValueError("Compatibility exports copy into Summarizer; do not combine with --no-copy")
+        create_and_save_new_all_file_for_compatibility(site_info_df, data_df)
+        update_and_save_old_all_sheet(data_df)
 
-    # Create site_name_map.csv (ID, Name, Pretty Site Name, PMJ* Columns)
-    # This is used by the two Parquet Builders 
-    create_and_save_site_name_map(site_info_df)
 
-    # This makes 3 files, one with just the metadata, one with just the accepted results, and one with both
-    create_and_save_breeding_dates(site_info_df, data_df)
-
-    # # Create a version of the All file for compatibility
-    # # I want to do two things here:
-    # # 1. Make a version of the all file using the latest data. That's what we need for
-    # # the summarizer and other tools that rely on the latest "All" file.
-    create_and_save_new_all_file_for_compatibility(site_info_df, data_df)
-
-    # # 2. Make a version of the data file in the format of the old "All" file for comparison.
-    update_and_save_old_all_sheet(data_df)
-    
-
+if __name__ == "__main__":
+    main()

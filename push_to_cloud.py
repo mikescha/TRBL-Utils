@@ -138,15 +138,15 @@ def clip_activity_blocks_by_recording_date(
     df_site_metadata = pd.read_csv(SITE_METADATA)
 
     # site_metadata looks like this:
-    #   id,site,evidence_site,first_recording,last_recording,distance_to_colony,approx_colony_size,altitude,latitude,longitude,substrate  # noqa: E501
-    #   2059,2017 Rush Ranch,2017 Rush Ranch,2017-03-02,2017-07-24,3,800,6,38.208,-122.014,"Bulrush, cattails"
+    #   id,site,first_recording,last_recording,distance_to_colony,approx_colony_size,altitude,latitude,longitude,substrate  # noqa: E501
+    #   2059,2017 Rush Ranch,2017-03-02,2017-07-24,3,800,6,38.208,-122.014,"Bulrush, cattails"
 
     # df_activity_blocks has a column "site" which corresponds to the "site" column in df_site_metadata
     # for each row in df_activity_blocks that has a matching site in df_site_metadata, retrieve the 
     # first_recording and last_recording dates, then do the truncation.
     df_merged = df_abs.merge(
-        df_site_metadata[['evidence_site', 'first_recording', 'last_recording']],
-        left_on="site_name", right_on="evidence_site",
+        df_site_metadata[['site', 'first_recording', 'last_recording']].rename(columns={'site': 'metadata_site'}),
+        left_on="site_name", right_on="metadata_site",
         how='left',
         suffixes=('', '_site_metadata')
     )
@@ -271,12 +271,14 @@ def push_via_webhook(df: pd.DataFrame, sheet_name: str = ""):
 
 if __name__ == "__main__":
     latest_results_dir = Path(
-        "C:\\Users\\mikes\\GitHub\\TRBL-Breeding-Stages-Final\\docs\\reviews\\20261001\\publication",
+        "C:\\Users\\mikes\\GitHub\\TRBL-Breeding-Stages-Final\\outputs\\review_fix_20261019\\02_settlement_inference\\publication"
+        #"C:\\Users\\mikes\\GitHub\\TRBL-Breeding-Stages-Final\\outputs\\new_data_review_20261012\\current_rules_new_data\\publication",
+        #"C:\\Users\\mikes\\GitHub\\TRBL-Breeding-Stages-Final\\docs\\reviews\\20261001\\publication",
     )
-    # df_results = load_automated_results_from_csv(dir=latest_results_dir)
+    df_results = load_automated_results_from_csv(dir=latest_results_dir)
 
-    # # with no sheet name parameter, the script will automatically use today's date as the sheet name
-    # push_via_webhook(df_results)
+    # with no sheet name parameter, the script will automatically use today's date as the sheet name
+    push_via_webhook(df_results)
 
     # df_ARI = load_ARI_score_from_csv()
     # push_via_webhook(df_ARI, sheet_name="ARI_scores")

@@ -1,11 +1,5 @@
-'''
-Compares accepted results with automated results and exports the differences to an Excel file. 
-   - Accepted results are downloaded fresh from the cloud, and these from from the Google Sheet named
-     TRBL_dates and from the "main" tab.
-   - Automated results are taken from a folder that needs to be specified below.
-
-This is only for internal use and comparison purposes. 
-'''
+"""Compare canonical accepted and current-format automated results privately."""
+import argparse
 import datetime as dt
 import re
 from pathlib import Path
@@ -442,10 +436,11 @@ def load_automated_results_from_csv(dir:Path = DEFAULT_AUTOMATED_RESULTS_DIR) ->
 
 def load_accepted_results_from_csv() -> pd.DataFrame:
     file_path = OUTPUT_DIR / "trbl_accepted_chronology.csv"
-    df_manual_all = pd.read_csv(file_path)
+    df_manual_all = pd.read_csv(file_path, keep_default_na=False)
+    df_manual_all["site"] = df_manual_all["site"] + df_manual_all["pulse"].map(lambda pulse: f" {pulse}" if pulse else "")
 
     cols_to_keep = [
-        "old_site", "breeding_type", "outcome", 
+        "site", "breeding_type", "outcome",
         "settlement_start",  
         "incubation_onset", "brooding_onset", 
         "fledging_onset", "fledgling_dispersal", 
@@ -453,7 +448,6 @@ def load_accepted_results_from_csv() -> pd.DataFrame:
     ]
     df_main_cols = df_manual_all[cols_to_keep]
     name_map = {
-        "old_site": "site",
         "abandon_date": "abandon",
         "partial_abandon_date": "partial_abandon"
     }
@@ -498,22 +492,17 @@ def sync_via_webhook(df: pd.DataFrame, webhook_url: str, sheet_name: str = ""):
 
 
 
-if __name__ == "__main__":
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--automated-dir", type=Path, default=DEFAULT_AUTOMATED_RESULTS_DIR)
+    parser.add_argument("--comparison-dir", type=Path, help="Optional second bundle using the same canonical site names")
+    parser.add_argument("--output-file", type=Path, default=OUTPUT_DIR / "dataframe_diff.xlsx")
+    args = parser.parse_args()
     df_accepted = load_accepted_results_from_csv()
-
-    latest_results_dir = (
-        Path("C:\\Users\\mikes\\GitHub\\TRBL-Breeding-Stages-Final\\docs\\reviews\\20261001\\publication\\")
-    )    
-    df_results = load_automated_results_from_csv(dir=latest_results_dir)
-
-    old_results_dir = (
-        Path("C:\\Users\\mikes\\GitHub\\TRBL-Breeding-Stages-Final\\outputs\\new_data_review_20260929\\publication\\")
-    )
-    df_old_results = load_automated_results_from_csv(dir=old_results_dir)
-
-    output_file = OUTPUT_DIR / "dataframe_diff.xlsx" 
+    df_results = load_automated_results_from_csv(dir=args.automated_dir)
+    df_old_results = load_automated_results_from_csv(dir=args.comparison_dir) if args.comparison_dir else None
     export_full_data_styled_excel(
-        df_accepted, df_results, df_old_results, key_col="site", output_file=output_file
+        df_accepted, df_results, df_old_results, key_col="site", output_file=args.output_file
     )
     
     #sync_via_webhook(df_results, WEBHOOK_URL)
@@ -523,3 +512,7 @@ if __name__ == "__main__":
 
     # df_ARI = load_ARI_score_from_csv()
     # sync_via_webhook(df_ARI, WEBHOOK_URL, sheet_name="ARI_scores")
+
+
+if __name__ == "__main__":
+    main()
