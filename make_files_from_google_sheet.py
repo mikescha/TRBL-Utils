@@ -561,7 +561,9 @@ def create_and_save_site_name_map(site_info_df: pd.DataFrame, *, copy_to_project
 
 def create_and_save_new_all_file_for_compatibility(
         site_info_df: pd.DataFrame, 
-        data_df: pd.DataFrame
+        data_df: pd.DataFrame,
+        *,
+        copy_to_summarizer: bool = True,
     ):
     '''
     The All file contains all data for one site on a single row. So, take the site_info sheet and 
@@ -604,6 +606,7 @@ def create_and_save_new_all_file_for_compatibility(
         "p4outcome" : "p4Outcome",
     }
     all_df.rename(columns=col_map, inplace=True)
+    all_df["Name"] = all_df["Pretty Site Name"]
 
     # Save to CSV locally for testing first
     filename = OUTPUT_DIR / "TRBL Analysis Tracking - All(new sheet converted to old format).csv"
@@ -614,9 +617,10 @@ def create_and_save_new_all_file_for_compatibility(
         all_df.to_csv(f, index=False)
         print(f"Saved {filename} to project folder")
 
-    # Save to the Summarizer data folder
-    shutil.copy(filename, OLD_ALL_FILE_FOR_STREAMLIT_APP)
-    print(f"Copied '{filename}' to '{OLD_ALL_FILE_FOR_STREAMLIT_APP}'")
+    # The private app keeps its wide CSV layout and uses canonical site names.
+    if copy_to_summarizer:
+        shutil.copy(filename, OLD_ALL_FILE_FOR_STREAMLIT_APP)
+        print(f"Copied '{filename}' to '{OLD_ALL_FILE_FOR_STREAMLIT_APP}'")
 
 
     return
@@ -924,7 +928,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output-dir", type=Path, default=OUTPUT_DIR)
     parser.add_argument("--no-copy", action="store_true", help="Write locally without copying into other projects")
-    parser.add_argument("--compatibility-exports", action="store_true", help="Also write the private Summarizer All files")
+    parser.add_argument("--compatibility-exports", action="store_true", help="Also update the older tracking-sheet export")
     args = parser.parse_args()
     OUTPUT_DIR = args.output_dir.resolve()
     OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
@@ -933,10 +937,12 @@ def main():
     validate_breeding_data(data_df)
     create_and_save_site_name_map(site_info_df, copy_to_projects=not args.no_copy)
     create_and_save_breeding_dates(site_info_df, data_df, reviewer_dir=None if args.no_copy else TRBL_REVIEWER_DIR)
+    create_and_save_new_all_file_for_compatibility(
+        site_info_df, data_df, copy_to_summarizer=not args.no_copy
+    )
     if args.compatibility_exports:
         if args.no_copy:
-            raise ValueError("Compatibility exports copy into Summarizer; do not combine with --no-copy")
-        create_and_save_new_all_file_for_compatibility(site_info_df, data_df)
+            raise ValueError("--compatibility-exports cannot be combined with --no-copy")
         update_and_save_old_all_sheet(data_df)
 
 

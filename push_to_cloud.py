@@ -271,9 +271,8 @@ def push_via_webhook(df: pd.DataFrame, sheet_name: str = ""):
 
 if __name__ == "__main__":
     latest_results_dir = Path(
-        "C:\\Users\\mikes\\GitHub\\TRBL-Breeding-Stages-Final\\outputs\\review_fix_20261019\\02_settlement_inference\\publication"
-        #"C:\\Users\\mikes\\GitHub\\TRBL-Breeding-Stages-Final\\outputs\\new_data_review_20261012\\current_rules_new_data\\publication",
-        #"C:\\Users\\mikes\\GitHub\\TRBL-Breeding-Stages-Final\\docs\\reviews\\20261001\\publication",
+        "C:\\Users\\mikes\\GitHub\\TRBL-Breeding-Stages-Final\\outputs\\data_review_20261026\\publication",
+#        "C:\\Users\\mikes\\GitHub\\TRBL-Breeding-Stages-Final\\outputs\\publication"
     )
     df_results = load_automated_results_from_csv(dir=latest_results_dir)
 
@@ -284,7 +283,10 @@ if __name__ == "__main__":
     # push_via_webhook(df_ARI, sheet_name="ARI_scores")
 
     df_activity_blocks = load_activity_blocks_from_csv(dir=latest_results_dir, ab_type=FEMALE_CHATTER)
-    df_used_activity_blocks = load_used_activity_blocks_from_csv(ab_type=FEMALE_CHATTER)
+    df_used_activity_blocks = load_used_activity_blocks_from_csv(
+        dir=latest_results_dir,
+        ab_type=FEMALE_CHATTER
+    )
     df_filtered_activity_blocks = get_activity_block_dates(
         df_activity_blocks, 
         df_used_activity_blocks, 

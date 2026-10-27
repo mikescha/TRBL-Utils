@@ -1,4 +1,4 @@
-id,site,first_recording,last_recording,distance_to_colony,approx_colony_size,altitude,latitude,longitude,substrate
+﻿id,site,first_recording,last_recording,distance_to_colony,approx_colony_size,altitude,latitude,longitude,substrate
 2059,2017 Rush Ranch,2017-03-02,2017-07-24,3,800,6,38.208,-122.014,"Bulrush, cattails"
 3150,2018 Iron Point,2018-04-22,2018-05-19,15,2000,172,38.647,-121.104,Himalayan blackberry
 3348,2018 Markham Ravine,2018-06-26,2018-07-23,10,1000,19,38.8897,-121.4653,Himalayan blackberry

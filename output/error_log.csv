@@ -1,2 +1,2 @@
 site,column,value,issue
-2023 Baja Ciénega Redonda North P4,ss_auto,,Value can not be empty
+2022 Baja Ciénega Redonda North P2,ss_accpt,continuous,Value is 'continuous' but se_accpt in P1 is not.
