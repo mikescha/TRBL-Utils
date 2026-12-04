@@ -1,2 +1,3 @@
 site,column,value,issue
-2022 Baja Ciénega Redonda North P2,ss_accpt,continuous,Value is 'continuous' but se_accpt in P1 is not.
+2023 Kern - Headquarters 2 P3,outcome,ND,"Value must be one of ['Abandoned', 'No Colony', 'No TRBL', 'Partially Abandoned', 'Successful', 'Unknown']"
+2023 Kern - Headquarters 2 P3,outcome,ND,"Value must be one of ['Abandoned', 'No Colony', 'No TRBL', 'Partially Abandoned', 'Successful', 'Unknown']"

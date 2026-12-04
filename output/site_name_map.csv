@@ -132,9 +132,9 @@ Id,Name,Pretty Site Name,PMJ Male Song,PMJ Male Chorus,PMJ Female Chatter,PMJ Ha
 48475,2023 Plumas Arboga 2,2023 Plumas Arboga 2,2023 PA2 MStyp5,2023 PA2 MC01,2023 PA2 FS01,2023 PA2 Hatchling,2023 PA2 Nestling,2023 PA 6 FC06
 48437,2023 Plumas Arboga 8 - North Regional Pond,2023 Plumas Arboga 8,2023 PA8 MStyp5,2023 PA8 MC01,2023 PA8 FS01,2023 PA8 Hatchling,2023 PA8 Nestling,2023 PA 8 FC06
 48764,2023 Rancho Jamul North Pond - fix lat lon,2023 Rancho Jamul - North Pond,2023 Rancho Jamul NP MStyp5,2023 RJ NP MC01,2023 Rancho Jamul NP FS01,2023 RJ NP Hatchling,2023 RJ NP Nestling,2023 RJ NP lower threshold FC06
-48765,2023 Rancho Jamul Site 1 fix lat lon,2023 Rancho Jamul - Site 1,2023 RJ S1 MS02,2023 RJ Site 1 MC01,2023 RJS1 Female Redo 2,2023 RJ S1 Hatchling,2023 RJS1 Nestling redo,2023 RJS1 FC06 Redo
+48765,2023 Rancho Jamul Site 1 fix lat lon,2023 Rancho Jamul - Site 1,2023 RJ S1 MS02,2023 RJ Site 1 MC01,2023 RJS1 Female Redo 2,2023 RJ S1 Hatchling,2023 RJS1 Nestling redo,2023 RJ S1 local FC02 redo
 48447,2023 San Luis Bear Creek,2023 San Luis NWR - Tanager Slough,2023 SL BC MStyp5,2023 SLNWR BC MC01,2023 SL BC FS01,2023 SL BC Hatchling,2023 SL BC Nestling,2023 SL BC FC06
-48464,2023 San Luis NWR - West Bank Creek,2023 San Luis NWR - Fiddleneck Lake,2023 SL WBC MStyp5,2023 SLNWR WBC MC01,2023 SL WBC FS01,2023 SL WBC Hatchling,2023 SL WBC Nestling,2023 SL WBC FC06
+48464,2023 San Luis NWR - West Bank Creek,2023 San Luis NWR - Fiddleneck Lake,2023 SL WBC MStyp5,2023 SLNWR WBC MC01,2023 SL WBC FS01,2023 SL WBC Hatchling,2023 SL WBC Nestling,2023 SLNWR WBC local FBC01
 48466,2023 Sedgwick,2023 Sedgwick Reserve Pond,2023 Sedgwick MStyp5,2023 SR MC02,2023 Sedgwick FS01,2023 Sedgwick Hatchling,2023 Sedgwick Nestling,2023 Sedgwick FC06
 48478,2023 South Virginia Road 3,2023 South Virginia Road 3,2023 SVR3 MStyp5,2023 SVR MC01,2023 SVR3 FS01,2023 SVR Hatchling,2023 SVR Nestling,2023 SVR3 FC06
 48456,2023 Virginia at Ostrom,2023 Virginia at Ostrom,2023 VO MStyp5,2023 VO MC01,2023 VO FS01,2023 VO Hatchling,2023 VO Nestling,2023 VO FC06
@@ -144,7 +144,7 @@ Id,Name,Pretty Site Name,PMJ Male Song,PMJ Male Chorus,PMJ Female Chatter,PMJ Ha
 48458,2023 Weagell Property 2,2023 Laguna Frye Confluence 2,2023 WP2 MStyp5,2023 WP2 MC01,2023 WP2 FS01,2023 WP2 Hatchling,2023 WP2 Nestling,2023 WP2 FC06
 48439,2023 West of Davis,2023 San Jacinto Wildlife Area West of Davis Road,2023 WoD MS typ5,2023 WoD MC01,2023 WoD FS01,2023 WoD Hatchling,2023 WoD Nestling,2023 WoD FC06
 48471,2023 Wind Wolves Preserve site 1,2023 Wind Wolves Preserve - Los Lobos,2023 WWP1 MStyp5,2023 WWP1 MC01,2023 WWP1 FS01,2023 WWP1 Hatchling,2023 WWP1 Nestling,2023 WWP S1 FC06
-48469,2023 Wind Wolves Preserve Site 2,2023 Wind Wolves Preserve - Santiago Wetlands,2023 WWP2 MStyp5,2023 WWP2 MC01,2023 WWP2 FS01,2023 WWP2 Hatchling,2023 WWP2 Nestling,2023 WWP S2 FC06
+48469,2023 Wind Wolves Preserve Site 2,2023 Wind Wolves Preserve - Santiago Wetlands,2023 WWP2 MStyp5,2023 WWP2 MC01,2023 WWP SW local FNC01,2023 WWP2 Hatchling,2023 WWP2 Nestling,2023 WWP S2 FC06
 65444,2024 Baja Lago Mesa Redonda,2024 Baja Lago Mesa Redonda,2024 Baja LMR MStyp5,2024 Baja LMR MC01,2024 Baja LMR FS01,2024 Baja LMR Hatchling,2024 Baja LMR Nestling,2024 Baja LMR FC06
 65446,2024 Baja Rancho Cinega Redonda 1,2024 Baja Ciénega Redonda North,2024 Baja RCR1 MStyp5,2024 Baja RCR1 MC01,2024 Baja RCR1 FS01,2024 Baja RCR1 Hatchling,2024 Baja RCR1 Nestling,2024 Baja RCR1 FC06
 65447,2024 Baja Rancho Cinega Redonda 2,2024 Baja Ciénega Redonda South,2024 Baja RCR2 MStyp5,2024 Baja RCR2 MC01,2024 Baja RCR2 FS01,2024 Baja RCR2 Hatchling,2024 Baja RCR2 Nestling,2024 Baja RCR2 FC06

@@ -11,8 +11,8 @@ from openpyxl.styles import Alignment, Border, Font, PatternFill, Side
 from openpyxl.utils import get_column_letter
 
 from common import (
-    ARI_SCORE_FILE,
     DEFAULT_AUTOMATED_RESULTS_DIR,
+    METRICS_FILE,
     OUTPUT_DIR,
 )
 
@@ -168,7 +168,7 @@ def export_full_data_styled_excel(
     output_file=OUTPUT_DIR / "dataframe_diff.xlsx",
 ):
     # 1. Identify columns to prefix and interleave
-    value_cols = [c for c in df_accepted.columns if c not in [key_col, "outcome","breeding_type"]]
+    value_cols = [c for c in df_accepted.columns if c not in [key_col, "outcome"]]
 
     # 2. Rename the value columns BEFORE merging
     # This prevents pandas from generating messy _x and _y suffixes
@@ -191,7 +191,7 @@ def export_full_data_styled_excel(
         merged = pd.merge(merged, df_old_results, on=key_col, how="outer")
 
     # 5. Build the final column order
-    base_cols = [key_col, "outcome", "breeding_type"]
+    base_cols = [key_col, "outcome"]
     output_cols = base_cols.copy()
     # If the renamed outcomes exist, slot them in right after the accepted outcome
     if "N_outcome" in merged.columns:
@@ -440,7 +440,7 @@ def load_accepted_results_from_csv() -> pd.DataFrame:
     df_manual_all["site"] = df_manual_all["site"] + df_manual_all["pulse"].map(lambda pulse: f" {pulse}" if pulse else "")
 
     cols_to_keep = [
-        "site", "breeding_type", "outcome",
+        "site", "outcome",
         "settlement_start",  
         "incubation_onset", "brooding_onset", 
         "fledging_onset", "fledgling_dispersal", 
@@ -457,7 +457,7 @@ def load_accepted_results_from_csv() -> pd.DataFrame:
 
 
 def load_ARI_score_from_csv() -> pd.DataFrame:
-    df_ARI = pd.read_csv(ARI_SCORE_FILE)
+    df_ARI = pd.read_csv(METRICS_FILE)
     
     return df_ARI
 

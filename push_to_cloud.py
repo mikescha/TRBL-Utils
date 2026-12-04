@@ -5,12 +5,12 @@ import pandas as pd
 import requests
 
 from common import (
-    ARI_SCORE_FILE,
     DEFAULT_AUTOMATED_RESULTS_DIR,
     FEMALE_CHATTER,
     FLEDGLING_BEGGING_CALL,
     HATCHLING_BEGGING_CALL,
     MALE_CHORUS,
+    METRICS_FILE,
     NESTLING_BEGGING_CALL,
     WEBHOOK_URL,
 )
@@ -22,6 +22,29 @@ TYPE_MAP = {
     MALE_CHORUS: "mc_block_id",
     NESTLING_BEGGING_CALL: "nbc_block_id"
 }
+
+
+def make_site_pulse_column(df: pd.DataFrame) -> pd.DataFrame:
+    df_copy = df.copy()
+    
+    # 1. Convert columns to string series
+    site_str = df_copy['site'].astype(str)
+    pulse_str = df_copy['pulse'].astype(str)
+
+    # 2. Build full string, then replace with just 'site' if pulse is 'no_pulse'
+    site_pulse_vals = (site_str + ' ' + pulse_str).mask((pulse_str == 'no_pulse') | (pulse_str == 'nan'), site_str)
+
+    # 3. Drop the original cols
+    df_copy = df_copy.drop(columns=['site', 'pulse'])
+
+    # 4. Insert the combined column
+    df_copy.insert(
+        0, #position
+        'site', #column name
+        site_pulse_vals
+    )
+
+    return df_copy
 
 
 def load_automated_results_from_csv(dir:Path = DEFAULT_AUTOMATED_RESULTS_DIR) -> pd.DataFrame:
@@ -49,30 +72,15 @@ def load_automated_results_from_csv(dir:Path = DEFAULT_AUTOMATED_RESULTS_DIR) ->
     ]
     df_main_cols = df_all_data[cols_to_keep].copy()
 
-    # 1. Convert columns to string series
-    site_str = df_main_cols['site'].astype(str)
-    pulse_str = df_main_cols['pulse'].astype(str)
+    df_final = make_site_pulse_column(df_main_cols)
 
-    # 2. Build full string, then replace with just 'site' if pulse is 'no_pulse'
-    site_pulse_vals = (site_str + ' ' + pulse_str).mask(pulse_str == 'no_pulse', site_str)
-
-    # 3. Drop the original cols
-    df_main_cols = df_main_cols.drop(columns=['site', 'pulse'])
-
-    # 4. Insert the combined column
-    df_main_cols.insert(
-        0, #position
-        'site', #column name
-        site_pulse_vals
-    )
-
-    return df_main_cols
+    return df_final
 
 
-def load_ARI_score_from_csv() -> pd.DataFrame:
-    df_ARI = pd.read_csv(ARI_SCORE_FILE)
-    
-    return df_ARI
+def load_metrics_from_csv() -> pd.DataFrame:
+    df_metrics = pd.read_csv(METRICS_FILE)
+    df_final = make_site_pulse_column(df_metrics)
+    return df_final
 
 
 def load_activity_blocks_from_csv(dir:Path = DEFAULT_AUTOMATED_RESULTS_DIR, ab_type: str = "") -> pd.DataFrame:
@@ -248,10 +256,6 @@ def push_via_webhook(df: pd.DataFrame, sheet_name: str = ""):
     # Clean NaN values and convert all columns to string
     df_clean = df.fillna("").astype(str)
     
-    # Standardize key column formatting
-    if "nest_id" in df_clean.columns:
-        df_clean["nest_id"] = df_clean["nest_id"].str.strip().str.upper()
-
     payload = {
         "sheet_name": sheet_name,
         "headers": df_clean.columns.tolist(),
@@ -271,34 +275,34 @@ def push_via_webhook(df: pd.DataFrame, sheet_name: str = ""):
 
 if __name__ == "__main__":
     latest_results_dir = Path(
-        "C:\\Users\\mikes\\GitHub\\TRBL-Breeding-Stages-Final\\outputs\\data_review_20261026\\publication",
-#        "C:\\Users\\mikes\\GitHub\\TRBL-Breeding-Stages-Final\\outputs\\publication"
+        "C:\\Users\\mikes\\GitHub\\TRBL-Breeding-Stages-Final\\outputs\\publication"
+        #"C:\\Users\\mikes\\GitHub\\TRBL-Breeding-Stages-Final\\outputs\\data_review_20261201\\candidate\\publication"
     )
     df_results = load_automated_results_from_csv(dir=latest_results_dir)
 
     # with no sheet name parameter, the script will automatically use today's date as the sheet name
     push_via_webhook(df_results)
 
-    # df_ARI = load_ARI_score_from_csv()
-    # push_via_webhook(df_ARI, sheet_name="ARI_scores")
+    # df_metrics = load_metrics_from_csv()
+    # push_via_webhook(df_metrics, sheet_name="metrics")
 
-    df_activity_blocks = load_activity_blocks_from_csv(dir=latest_results_dir, ab_type=FEMALE_CHATTER)
-    df_used_activity_blocks = load_used_activity_blocks_from_csv(
-        dir=latest_results_dir,
-        ab_type=FEMALE_CHATTER
-    )
-    df_filtered_activity_blocks = get_activity_block_dates(
-        df_activity_blocks, 
-        df_used_activity_blocks, 
-        ab_type=FEMALE_CHATTER)
+    # df_activity_blocks = load_activity_blocks_from_csv(dir=latest_results_dir, ab_type=FEMALE_CHATTER)
+    # df_used_activity_blocks = load_used_activity_blocks_from_csv(
+    #     dir=latest_results_dir,
+    #     ab_type=FEMALE_CHATTER
+    # )
+    # df_filtered_activity_blocks = get_activity_block_dates(
+    #     df_activity_blocks, 
+    #     df_used_activity_blocks, 
+    #     ab_type=FEMALE_CHATTER)
 
-    date_cols = [
-        f"{FEMALE_CHATTER}_start",
-        f"{FEMALE_CHATTER}_end",
-    ]
-    df_for_webhook = df_filtered_activity_blocks.copy()
-    for col in date_cols:
-        df_for_webhook[col] = (
-            df_for_webhook[col].dt.strftime("%Y-%m-%d").fillna("ND")
-        )
-    push_via_webhook(df_for_webhook, sheet_name="fc_activity_blocks")
+    # date_cols = [
+    #     f"{FEMALE_CHATTER}_start",
+    #     f"{FEMALE_CHATTER}_end",
+    # ]
+    # df_for_webhook = df_filtered_activity_blocks.copy()
+    # for col in date_cols:
+    #     df_for_webhook[col] = (
+    #         df_for_webhook[col].dt.strftime("%Y-%m-%d").fillna("ND")
+    #     )
+    # push_via_webhook(df_for_webhook, sheet_name="fc_activity_blocks")

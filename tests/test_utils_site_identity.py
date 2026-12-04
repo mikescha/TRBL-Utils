@@ -1,6 +1,6 @@
-from pathlib import Path
 import sys
 import unittest
+from pathlib import Path
 
 import pandas as pd
 
@@ -17,7 +17,7 @@ class PublicSiteIdentityTests(unittest.TestCase):
             'Substrate': 'Cattails', 'Altitude': '6', 'Latitude': '38', 'Longitude': '-122',
         }])
         self.rows = pd.DataFrame([{
-            'site': f'2018 Canonical Marsh P{pulse}', 'breeding_type': 'Sequential',
+            'site': f'2018 Canonical Marsh P{pulse}', 
             'outcome': 'Successful', 'ps_onset': f'2018-0{pulse + 3}-02',
             'inc_onset': 'ND', 'brood_onset': '~2018-05-01',
             'flgd_onset': '2018-05-14(C)', 'dispersal': '2018-06-01',

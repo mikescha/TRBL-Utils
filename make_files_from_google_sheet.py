@@ -38,7 +38,7 @@ def validate_breeding_data(df: pd.DataFrame):
             "issue": issue
         })
 
-    valid_breeding_types = [
+    valid_outcomes = [
         "Additions", "Asynchronous", "Complex", "No Colony",
         "No TRBL", "Sequential", "Simple", "Unknown"
     ]
@@ -129,23 +129,14 @@ def validate_breeding_data(df: pd.DataFrame):
                                      "Since site does not end in Pn, outcome must be 'No Colony' or 'No TRBL'")
 
         # 2. Breeding type check
-        b_type = row.get("breeding_type")
-        if pd.isna(b_type) or str(b_type).strip() not in valid_breeding_types:
-            report_error(site_str, "breeding_type", b_type, f"Value must be one of {valid_breeding_types}")
+        b_type = row.get("outcome")
+        if pd.isna(b_type) or str(b_type).strip() not in valid_outcomes:
+            report_error(site_str, "outcome", b_type, f"Value must be one of {valid_outcomes}")
 
         # 3. Outcome check & dependent constraints
         outcome_val = row.get("outcome")
         if pd.isna(outcome_val) or str(outcome_val).strip() not in valid_outcomes:
             report_error(site_str, "outcome", outcome_val, f"Value must be one of {valid_outcomes}")
-        else:
-            out_str = str(outcome_val).strip()
-            b_str = str(b_type).strip() if pd.notna(b_type) else ""
-            if out_str == "No Colony" and b_str != "No Colony":
-                report_error(site_str, "breeding_type", b_type, 
-                             "If outcome is 'No Colony', breeding_type must be 'No Colony'")
-            if out_str == "No TRBL" and b_str != "No TRBL":
-                report_error(site_str, "breeding_type", b_type, 
-                             "If outcome is 'No TRBL', breeding_type must be 'No TRBL'")
 
         # 4. Breeding Date checks
         for d_col in breeding_date_columns:
@@ -334,9 +325,6 @@ def get_data_from_site_info_sheet()->pd.DataFrame:
     '''
     df = fetch_sheet_dataframe(sheet_name="site_info", header_row=1)
 
-    #Drop any rows with Skip Site = Y
-    filtered_df = df[df["Skip"].str.upper() != "Y"].copy()
-
     #Check that every row has an ID and a name
     if df["Id"].isna().any() or df["Pretty Site Name"].isna().any() or df["Name"].isna().any():
         raise ValueError("Every row in the site_info sheet must have an ID, a Pretty Site Name, and a Name.")
@@ -345,8 +333,11 @@ def get_data_from_site_info_sheet()->pd.DataFrame:
     df["Id"] = df["Id"].astype(str).str.strip()
     df["Pretty Site Name"] = df["Pretty Site Name"].astype(str).str.strip()
     df["Name"] = df["Name"].astype(str).str.strip()
-    
-    return df[df["Skip"].str.upper() != "Y"].copy()
+
+    #Drop any rows with Skip Site = Y
+    filtered_df = df[df["Skip"].str.upper() != "Y"].copy()
+
+    return filtered_df
 
 
 def transform_date(val: str, YYYYMMDD_format: bool = True) -> str:
@@ -501,11 +492,6 @@ def convert_data_to_all_format(df: pd.DataFrame, YYYYMMDD_format: bool = True) -
             row_dict[f"{pulse}abandon"] = abandon_trans
         elif partial_trans != "ND":
             row_dict[f"{pulse}abandon"] = f"{partial_trans}P"
-
-        # Handle breeding type
-        if row_dict["Breeding Type"] == "":
-            row_dict["Breeding Type"] = row.get("breeding_type", None)
-            row_dict["Complex Types"] = row.get("complex_types", None)
 
     # 4. Construct final output DataFrame
     out_df = pd.DataFrame(list(output_rows.values()), columns=output_cols)
@@ -773,12 +759,12 @@ def build_public_tables(site_info_df: pd.DataFrame, data_df: pd.DataFrame):
         "Id", "Pretty Site Name",
         "First Recording", "Last Recording", 
         "Distance to Colony", "Approx Colony Size", 
-        "Substrate", "Altitude", "Latitude", "Longitude"
+        "Substrate", "Altitude", "Latitude", "Longitude",
+        "Skip", "duplicate_of",
     ]
     data_cols_needed = [
-        "site",
-        "breeding_type", "outcome", 
-        "ps_onset", "inc_onset", "brood_onset", "flgd_onset", "dispersal", 
+        "site", "outcome", 
+        "ps_onset", "fcabe_accpt", "inc_onset", "brood_onset", "flgd_onset", "dispersal", 
         "abandon","partial_abandon"
     ]
 
@@ -792,6 +778,7 @@ def build_public_tables(site_info_df: pd.DataFrame, data_df: pd.DataFrame):
     metadata_df["distance_to_colony"] = metadata_df["Distance to Colony"].apply(parse_distance_to_colony_metric)
     metadata_df["first_recording"] = metadata_df["First Recording"].apply(transform_date)
     metadata_df["last_recording"] = metadata_df["Last Recording"].apply(transform_date)
+    metadata_df["Skip"] = metadata_df["Skip"].replace({"Dupe":"TRUE"})
 
     # Drop the raw value columns now that we've parsed them
     metadata_df = metadata_df.drop(columns=[
@@ -809,6 +796,8 @@ def build_public_tables(site_info_df: pd.DataFrame, data_df: pd.DataFrame):
         "Altitude": "altitude",
         "Latitude": "latitude",
         "Longitude": "longitude",
+        "Skip": "duplicate",
+        "duplicate_of": "duplicate_of"
     }
     metadata_df = metadata_df.rename(columns=metadata_col_map)
 
@@ -816,6 +805,7 @@ def build_public_tables(site_info_df: pd.DataFrame, data_df: pd.DataFrame):
     result_col_map = {
         "site" : "pretty_site_name",
         "ps_onset": "settlement_start",
+        "fcabe_accpt": "last_fc_accepted",
         "inc_onset": "incubation_onset",
         "brood_onset": "brooding_onset",
         "flgd_onset": "fledging_onset",
@@ -875,20 +865,22 @@ def build_public_tables(site_info_df: pd.DataFrame, data_df: pd.DataFrame):
     breeding_data_df["site"] = breeding_data_df["base_site_name"]
     breeding_data_cols = [
         "id", "site", "pulse",
-        "breeding_type", "outcome", 
+         "outcome", 
         "settlement_start", "incubation_onset", "brooding_onset", "fledging_onset", "fledgling_dispersal", 
         "abandon_date", "partial_abandon_date",
         "first_recording", "last_recording", 
         "distance_to_colony", "approx_colony_size", 
         "altitude", "latitude", "longitude",
-        "substrate", 
+        "substrate", "duplicate", "duplicate_of",
     ]
     breeding_data_df = breeding_data_df[breeding_data_cols].copy()
 
     accepted_chronology_cols = [
         "id", "site", "pulse",
-        "breeding_type", "outcome", 
-        "settlement_start", "incubation_onset", "brooding_onset", "fledging_onset", "fledgling_dispersal", 
+        "outcome", 
+        "settlement_start", 
+        "last_fc_accepted", "incubation_onset", 
+        "brooding_onset", "fledging_onset", "fledgling_dispersal", 
         "abandon_date", "partial_abandon_date",
     ]
     accepted_chronology_df = accepted_chronology_df[accepted_chronology_cols].copy()
@@ -898,7 +890,7 @@ def build_public_tables(site_info_df: pd.DataFrame, data_df: pd.DataFrame):
         "first_recording", "last_recording", 
         "distance_to_colony", "approx_colony_size", 
         "altitude", "latitude", "longitude",
-        "substrate",
+        "substrate", "duplicate", "duplicate_of",
     ]
     metadata_df = metadata_df[metadata_cols].copy()
 
@@ -911,7 +903,9 @@ def build_public_tables(site_info_df: pd.DataFrame, data_df: pd.DataFrame):
     return file_map
 
 
-def create_and_save_breeding_dates(site_info_df, data_df, *, reviewer_dir=TRBL_REVIEWER_DIR):
+def create_and_save_breeding_dates(site_info_df, data_df, *, 
+                                   reviewer_dir: Path | None = TRBL_REVIEWER_DIR
+):
     file_map = build_public_tables(site_info_df, data_df)
     for file_name, df in file_map.items():
         file_path = OUTPUT_DIR / file_name
@@ -928,7 +922,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output-dir", type=Path, default=OUTPUT_DIR)
     parser.add_argument("--no-copy", action="store_true", help="Write locally without copying into other projects")
-    parser.add_argument("--compatibility-exports", action="store_true", help="Also update the older tracking-sheet export")
+    parser.add_argument("--compatibility-exports", action="store_true", 
+                        help="Also update the older tracking-sheet export")
     args = parser.parse_args()
     OUTPUT_DIR = args.output_dir.resolve()
     OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
@@ -938,7 +933,7 @@ def main():
     create_and_save_site_name_map(site_info_df, copy_to_projects=not args.no_copy)
     create_and_save_breeding_dates(site_info_df, data_df, reviewer_dir=None if args.no_copy else TRBL_REVIEWER_DIR)
     create_and_save_new_all_file_for_compatibility(
-        site_info_df, data_df, copy_to_summarizer=not args.no_copy
+        site_info_df, data_df, #copy_to_summarizer=not args.no_copy
     )
     if args.compatibility_exports:
         if args.no_copy:

@@ -1,7 +1,7 @@
-from pathlib import Path
 import sys
 import tempfile
 import unittest
+from pathlib import Path
 from unittest.mock import patch
 
 import pandas as pd
@@ -18,7 +18,7 @@ class PrivateSummarizerExportTests(unittest.TestCase):
             "First Recording": "2018-04-01", "Last Recording": "2018-07-01",
         }])
         self.rows = pd.DataFrame([{
-            "site": "2018 Canonical Marsh P1", "breeding_type": "Simple",
+            "site": "2018 Canonical Marsh P1",
             "complex_types": "", "outcome": "Successful",
             "ss_accpt": "2018-04-02(C)", "se_accpt": "2018-04-09",
             "is_accpt": "missed", "hatch_accpt": "~2018-05-01(B)",

@@ -12,7 +12,7 @@ from pathlib import Path
 import pandas as pd
 import requests
 
-WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbxtzRiML6eQQCyERCQSywEvLZYCFglybWn5CQ_WJuHC6Mw77SbTIvkjulu6F16Ob4EWMg/exec"
+WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbyLnKumj9G63RaQSUjkbMR3QJuHY3Vc66wdNJ74U7QpZ4Bnjn2lbPlCbFkitb4iYgiqFA/exec"
 
 
 # File locations
@@ -35,8 +35,8 @@ OLD_ALL_FILE_FOR_STREAMLIT_APP = Path(
     r"C:\Users\mikes\GitHub\TRBLSummarizer\TRBLSummarizer\Data\TRBL Analysis tracking - All.csv"
 )
 
-ARI_SCORE_FILE = Path(
-    "C:\\Users\\mikes\\GitHub\\TRBL-Breeding-Stages-Final\\outputs\\ari\\trbl_acoustic_reproductive_index.csv"
+METRICS_FILE = Path(
+    "C:\\Users\\mikes\\GitHub\\TRBL-Breeding-Stages-Final\\outputs\\metrics\\trbl_breeding_metrics.csv"
 )
 
 SHARING_OUTPUT_DIR = Path(r"G:\My Drive\TRBL for Wendy GDrive")
