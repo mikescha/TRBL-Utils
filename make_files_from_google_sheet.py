@@ -308,7 +308,7 @@ def get_data_from_main_sheet(site_info_df: pd.DataFrame)->pd.DataFrame:
     df = fetch_sheet_dataframe(sheet_name="main", header_row=2)
 
     #Drop any rows with Skip Site = Y
-    valid_site_names = site_info_df["Pretty Site Name"][site_info_df["Skip"].str.upper() != "Y"].copy()
+    valid_site_names = site_info_df["Pretty Site Name"][site_info_df["skip"].str.upper() != "Y"].copy()
 
     # Site names in the main sheet can end with " P1"-" P4" (case-insensitive), so we need to account for that
     filtered_df = df[
@@ -335,7 +335,7 @@ def get_data_from_site_info_sheet()->pd.DataFrame:
     df["Name"] = df["Name"].astype(str).str.strip()
 
     #Drop any rows with Skip Site = Y
-    filtered_df = df[df["Skip"].str.upper() != "Y"].copy()
+    filtered_df = df[df["skip"].str.upper() != "Y"].copy()
 
     return filtered_df
 
@@ -585,7 +585,7 @@ def create_and_save_new_all_file_for_compatibility(
         "Id": "Site ID",
         "Name_x" : "Name",
         "Name_y" : "Pretty Site Name 2",
-        "Skip" : "Skip Site",
+        "skip" : "Skip Site",
         "p1outcome" : "p1Outcome",
         "p2outcome" : "p2Outcome",
         "p3outcome" : "p3Outcome",
@@ -760,11 +760,16 @@ def build_public_tables(site_info_df: pd.DataFrame, data_df: pd.DataFrame):
         "First Recording", "Last Recording", 
         "Distance to Colony", "Approx Colony Size", 
         "Substrate", "Altitude", "Latitude", "Longitude",
-        "Skip", "duplicate_of",
+        "skip", 
+        "breeding_group_id", "is_primary_in_breeding_group", "redundant_of_aru_id", "coordinate_status"
     ]
+
     data_cols_needed = [
         "site", "outcome", 
-        "ps_onset", "fcabe_accpt", "inc_onset", "brood_onset", "flgd_onset", "dispersal", 
+        "ss_accpt", "se_accpt", 
+        "fcabs_accpt", "fcabe_accpt", 
+        "inc_onset", "brood_onset", 
+        "flgd_onset", "dispersal", 
         "abandon","partial_abandon"
     ]
 
@@ -778,7 +783,6 @@ def build_public_tables(site_info_df: pd.DataFrame, data_df: pd.DataFrame):
     metadata_df["distance_to_colony"] = metadata_df["Distance to Colony"].apply(parse_distance_to_colony_metric)
     metadata_df["first_recording"] = metadata_df["First Recording"].apply(transform_date)
     metadata_df["last_recording"] = metadata_df["Last Recording"].apply(transform_date)
-    metadata_df["Skip"] = metadata_df["Skip"].replace({"Dupe":"TRUE"})
 
     # Drop the raw value columns now that we've parsed them
     metadata_df = metadata_df.drop(columns=[
@@ -796,15 +800,15 @@ def build_public_tables(site_info_df: pd.DataFrame, data_df: pd.DataFrame):
         "Altitude": "altitude",
         "Latitude": "latitude",
         "Longitude": "longitude",
-        "Skip": "duplicate",
-        "duplicate_of": "duplicate_of"
     }
     metadata_df = metadata_df.rename(columns=metadata_col_map)
 
     
     result_col_map = {
         "site" : "pretty_site_name",
-        "ps_onset": "settlement_start",
+        "ss_accpt": "settlement_start",
+        "se_accpt": "settlement_end",
+        "fcabs_accpt": "first_fc_accepted",
         "fcabe_accpt": "last_fc_accepted",
         "inc_onset": "incubation_onset",
         "brood_onset": "brooding_onset",
@@ -864,23 +868,27 @@ def build_public_tables(site_info_df: pd.DataFrame, data_df: pd.DataFrame):
     breeding_data_df = breeding_data_df.rename(columns=breeding_data_col_map)
     breeding_data_df["site"] = breeding_data_df["base_site_name"]
     breeding_data_cols = [
-        "id", "site", "pulse",
-         "outcome", 
-        "settlement_start", "incubation_onset", "brooding_onset", "fledging_onset", "fledgling_dispersal", 
+        "id", "site", "pulse", "outcome", 
+        "settlement_start", "settlement_end", 
+        "first_fc_accepted", "last_fc_accepted", 
+        "incubation_onset", "brooding_onset", 
+        "fledging_onset", "fledgling_dispersal", 
         "abandon_date", "partial_abandon_date",
         "first_recording", "last_recording", 
         "distance_to_colony", "approx_colony_size", 
         "altitude", "latitude", "longitude",
-        "substrate", "duplicate", "duplicate_of",
+        "substrate",
+        "breeding_group_id", "is_primary_in_breeding_group", "redundant_of_aru_id", "coordinate_status"
     ]
     breeding_data_df = breeding_data_df[breeding_data_cols].copy()
 
     accepted_chronology_cols = [
         "id", "site", "pulse",
         "outcome", 
-        "settlement_start", 
-        "last_fc_accepted", "incubation_onset", 
-        "brooding_onset", "fledging_onset", "fledgling_dispersal", 
+        "settlement_start", "settlement_end", 
+        "first_fc_accepted", "last_fc_accepted", 
+        "incubation_onset", "brooding_onset", 
+        "fledging_onset", "fledgling_dispersal", 
         "abandon_date", "partial_abandon_date",
     ]
     accepted_chronology_df = accepted_chronology_df[accepted_chronology_cols].copy()
@@ -890,7 +898,8 @@ def build_public_tables(site_info_df: pd.DataFrame, data_df: pd.DataFrame):
         "first_recording", "last_recording", 
         "distance_to_colony", "approx_colony_size", 
         "altitude", "latitude", "longitude",
-        "substrate", "duplicate", "duplicate_of",
+        "substrate", 
+        "breeding_group_id", "is_primary_in_breeding_group", "redundant_of_aru_id", "coordinate_status"
     ]
     metadata_df = metadata_df[metadata_cols].copy()
 
@@ -918,6 +927,7 @@ def create_and_save_breeding_dates(site_info_df, data_df, *,
 
 
 def main():
+    # 1. Parse command-line arguments and setup output directory
     global OUTPUT_DIR
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output-dir", type=Path, default=OUTPUT_DIR)
@@ -927,9 +937,13 @@ def main():
     args = parser.parse_args()
     OUTPUT_DIR = args.output_dir.resolve()
     OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
+
+    # 2. Fetch data from Google Sheets and validate
     site_info_df = get_data_from_site_info_sheet()
     data_df = get_data_from_main_sheet(site_info_df)
     validate_breeding_data(data_df)
+
+    # 3. Create and save the site name map, breeding dates, and compatibility exports
     create_and_save_site_name_map(site_info_df, copy_to_projects=not args.no_copy)
     create_and_save_breeding_dates(site_info_df, data_df, reviewer_dir=None if args.no_copy else TRBL_REVIEWER_DIR)
     create_and_save_new_all_file_for_compatibility(
