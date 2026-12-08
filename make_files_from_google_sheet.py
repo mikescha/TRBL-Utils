@@ -877,7 +877,7 @@ def build_public_tables(site_info_df: pd.DataFrame, data_df: pd.DataFrame):
         "first_recording", "last_recording", 
         "distance_to_colony", "approx_colony_size", 
         "altitude", "latitude", "longitude",
-        "substrate",
+        "substrate", "ecoregion"
         "breeding_group_id", "is_primary_in_breeding_group", "redundant_of_aru_id", "coordinate_status"
     ]
     breeding_data_df = breeding_data_df[breeding_data_cols].copy()
@@ -898,7 +898,7 @@ def build_public_tables(site_info_df: pd.DataFrame, data_df: pd.DataFrame):
         "first_recording", "last_recording", 
         "distance_to_colony", "approx_colony_size", 
         "altitude", "latitude", "longitude",
-        "substrate", 
+        "substrate", "ecoregion",
         "breeding_group_id", "is_primary_in_breeding_group", "redundant_of_aru_id", "coordinate_status"
     ]
     metadata_df = metadata_df[metadata_cols].copy()
