@@ -341,63 +341,66 @@ def get_data_from_site_info_sheet()->pd.DataFrame:
 
 
 def transform_date(val: str, YYYYMMDD_format: bool = True) -> str:
-    """Transforms a single date value:
+    """Transforms a single date or date-time display value:
 
-    - Formats dates to YYYY-MM-DD or M/D/YYYY depending on the YYYYMMDD_format flag.
-    - Handles ISO 8601 timestamps (e.g., '2023-07-05T07:00:00.000Z').
+    - Formats dates to YYYY-MM-DD or M/D/YYYY depending on YYYYMMDD_format.
+    - Preserves HH:MM whenever a time component is present.
+    - Preserves optional '~' prefix and '(abc)' suffix on dates.
     - Validates string tokens against the allowed list.
     """
     if pd.isna(val) or val is None:
         return "ND"
 
-    # Handle native pandas/datetime objects or strings
-    if isinstance(val, (date, datetime, pd.Timestamp)):
+    if isinstance(val, (datetime, pd.Timestamp)):
+        val_str = val.strftime("%Y-%m-%d %H:%M")
+    elif isinstance(val, date):
         val_str = val.strftime("%Y-%m-%d")
     else:
-        val_str = str(val).strip()        
-        # If it exactly matches M/D/YYYY or MM/DD/YYYY
-        if re.match(r"^\d{1,2}/\d{1,2}/\d{4}$", val_str):
-            # Convert to intermediate YYYY-MM-DD so the downstream regex can read it easily
-            val_str = pd.to_datetime(val_str).strftime("%Y-%m-%d")
+        val_str = str(val).strip()
+        # Normalize M/D/YYYY with optional HH:MM(:SS) to YYYY-MM-DD[ HH:MM]
+        us_match = re.match(
+            r"^(\d{1,2}/\d{1,2}/\d{4})(?:\s+(\d{1,2}:\d{2})(?::\d{2})?)?$",
+            val_str,
+        )
+        if us_match:
+            date_part, time_part = us_match.groups()
+            norm_date = pd.to_datetime(date_part).strftime("%Y-%m-%d")
+            if time_part:
+                hh, mm = time_part.split(":")
+                val_str = f"{norm_date} {hh.zfill(2)}:{mm}"
+            else:
+                val_str = norm_date
 
     if not val_str:
         return "ND"
 
-    # Regex matching: YYYY-MM-DD (with optional ~ prefix, optional ISO timestamp, and optional suffix)
+    # Match YYYY-MM-DD (or YYYY/MM/DD) with optional ~, optional time, and optional suffix
     date_match = re.match(
-        r"^(~?)(\d{4})[-/](\d{1,2})[-/](\d{1,2})(?:[T\s]\d{2}:\d{2}:\d{2}(?:\.\d+)?Z?)?(\(?[A-Za-z]{1,3}\)?)?$",
+        r"^(~?)(\d{4})[-/](\d{1,2})[-/](\d{1,2})(?:[T\s](\d{1,2}):(\d{2})(?::\d{2}(?:\.\d+)?)?Z?)?(\(?[A-Za-z]{1,3}\)?)?$",
         val_str,
     )
 
     if date_match:
-        tilde, year, month, day, suffix = date_match.groups()
-        
-        # Apply the chosen format
+        tilde, year, month, day, hour, minute, suffix = date_match.groups()
+
         if YYYYMMDD_format:
-            # Ensure month and day are 2 digits (e.g., "05" instead of "5")
             formatted_date = f"{year}-{month.zfill(2)}-{day.zfill(2)}"
         else:
-            # Strip leading zeros using int() (e.g., "05" becomes "5")
             formatted_date = f"{int(month)}/{int(day)}/{year}"
 
-        # keep the tilde and suffix if they exist
-        tilde_str = tilde if tilde else ""
-        suffix_str = suffix if suffix else ""
-        result = f"{tilde_str}{formatted_date}{suffix_str}"
-        return result
+        time_str = ""
+        if hour is not None:
+            formatted_hour = hour.zfill(2) if YYYYMMDD_format else str(int(hour))
+            time_str = f" {formatted_hour}:{minute}"
 
-    # Validate non-date allowed string values
+        return f"{tilde or ''}{formatted_date}{time_str}{suffix or ''}"
+
     allowed_values = {"ND", "Continuous", "missed", "inf"}
     if val_str in allowed_values:
         return val_str
 
-    # Log error if value is outside the allowed list
-    print(
-        f"Error:'{val_str}'"
-    )
+    print(f"Error:'{val_str}'")
     return val_str
-
-
 
 
 def convert_data_to_all_format(df: pd.DataFrame, YYYYMMDD_format: bool = True) -> pd.DataFrame:
@@ -757,9 +760,10 @@ def build_public_tables(site_info_df: pd.DataFrame, data_df: pd.DataFrame):
     # Keep only the columns we need
     site_info_cols_needed = [
         "Id", "Pretty Site Name",
-        "First Recording", "Last Recording", 
+        "effective_deployment", "effective_retrieval", 
         "Distance to Colony", "Approx Colony Size", 
-        "Substrate", "Altitude", "Latitude", "Longitude",
+        "Substrate", "ecoregion", 
+        "Altitude", "Latitude", "Longitude",
         "skip", 
         "breeding_group_id", "is_primary_in_breeding_group", "redundant_of_aru_id", "coordinate_status"
     ]
@@ -781,15 +785,15 @@ def build_public_tables(site_info_df: pd.DataFrame, data_df: pd.DataFrame):
     # Create a new column to hold the parsed results alongside the originals
     metadata_df["approx_colony_size"] = metadata_df["Approx Colony Size"].apply(parse_colony_size_metric)
     metadata_df["distance_to_colony"] = metadata_df["Distance to Colony"].apply(parse_distance_to_colony_metric)
-    metadata_df["first_recording"] = metadata_df["First Recording"].apply(transform_date)
-    metadata_df["last_recording"] = metadata_df["Last Recording"].apply(transform_date)
+    metadata_df["first_recording"] = metadata_df["effective_deployment"].apply(transform_date)
+    metadata_df["last_recording"] = metadata_df["effective_retrieval"].apply(transform_date)
 
     # Drop the raw value columns now that we've parsed them
     metadata_df = metadata_df.drop(columns=[
         "Approx Colony Size", 
         "Distance to Colony", 
-        "First Recording", 
-        "Last Recording"
+        "effective_deployment", 
+        "effective_retrieval"
     ])
 
     # Clean up all column names to be lowercase and snake_case for consistency
@@ -877,7 +881,7 @@ def build_public_tables(site_info_df: pd.DataFrame, data_df: pd.DataFrame):
         "first_recording", "last_recording", 
         "distance_to_colony", "approx_colony_size", 
         "altitude", "latitude", "longitude",
-        "substrate", "ecoregion"
+        "substrate", "ecoregion",
         "breeding_group_id", "is_primary_in_breeding_group", "redundant_of_aru_id", "coordinate_status"
     ]
     breeding_data_df = breeding_data_df[breeding_data_cols].copy()

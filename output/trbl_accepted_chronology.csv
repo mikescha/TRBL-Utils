@@ -1,5 +1,5 @@
 ﻿id,site,pulse,outcome,settlement_start,settlement_end,first_fc_accepted,last_fc_accepted,incubation_onset,brooding_onset,fledging_onset,fledgling_dispersal,abandon_date,partial_abandon_date
-2059,2017 Rush Ranch,P1,Abandoned,~2017-03-07,2017-04-12,2017-04-02,~2017-05-01,~2017-04-17,~2017-04-29,ND,ND,2017-05-03,ND
+2059,2017 Rush Ranch,P1,Abandoned,2017-03-07,2017-04-12,2017-04-02,~2017-05-01,~2017-04-17,~2017-04-29,ND,ND,2017-05-03,ND
 2059,2017 Rush Ranch,P2,Successful,2017-05-08,2017-05-15,2017-05-14,~2017-06-05,~2017-05-18,2017-05-30,2017-06-11,2017-06-22,ND,ND
 2059,2017 Rush Ranch,P3,Successful,2017-06-02,2017-06-15,2017-06-15,2017-07-01,~2017-06-17,2017-06-29,~2017-07-12,~2017-07-21,ND,ND
 3150,2018 Iron Point,,No Colony,ND,ND,ND,ND,ND,ND,ND,ND,ND,ND
@@ -43,7 +43,7 @@
 24122,2021 Dagnino Pond,,No Colony,ND,ND,ND,ND,ND,ND,ND,ND,ND,ND
 21681,2021 Denverton Creek,,No Colony,ND,ND,ND,ND,ND,ND,ND,ND,ND,ND
 24651,2021 Erle Road-Reeds Creek North,P1,Abandoned,inf,2021-05-05,inf,2021-05-13,~2021-05-03,~2021-05-15,ND,ND,2021-05-14,ND
-24653,2021 Erle Road-Reeds Creek South,P1,Unknown,inf,2021-05-04,inf,ND,~2021-05-05,2021-05-17,ND,ND,ND,ND
+24653,2021 Erle Road-Reeds Creek South,P1,Unknown,inf,2021-05-04,inf,ND,~2021-05-05,~2021-05-17,ND,ND,ND,ND
 21688,2021 Hale Road 2,P1,Successful,inf,inf,inf,2021-05-23,~2021-05-01,2021-05-13,2021-05-22,2021-06-07,ND,ND
 11101,2021 Hay Landfill,P1,Unknown,2021-02-16,2021-04-19,ND,ND,~2021-04-11,~2021-04-23,ND,ND,ND,ND
 24658,2021 Iron Point,P1,Abandoned,2021-04-02,2021-04-19,2021-04-18,2021-04-22,~2021-04-22,~2021-05-04,ND,ND,2021-04-23,ND
@@ -78,7 +78,7 @@
 34485,2022 Baja Ciénega Redonda North A,P1,Successful,inf,continuous,ND,2022-04-24,~2022-03-31,~2022-04-12,2022-04-25,2022-05-30,ND,ND
 34485,2022 Baja Ciénega Redonda North A,P2,Successful,continuous,2022-05-14,ND,ND,~2022-05-17,~2022-05-29,2022-06-11,2022-06-23,ND,ND
 34044,2022 Colusa NWR T27 - Levee Between T1 and T2,,No TRBL,ND,ND,ND,ND,ND,ND,ND,ND,ND,ND
-34079,2022 Colusa NWR T27 - Levee South of T2,P1,Successful,~2022-05-14,~2022-05-14,ND,2022-06-03,~2022-05-19,2022-05-31,2022-06-13,2022-06-20,ND,ND
+34079,2022 Colusa NWR T27 - Levee South of T2,P1,Successful,2022-05-14,~2022-05-14,ND,2022-06-03,~2022-05-19,2022-05-31,2022-06-13,2022-06-20,ND,ND
 34111,2022 Conaway New Easement Pond West,,No TRBL,ND,ND,ND,ND,ND,ND,ND,ND,ND,ND
 34113,2022 Conaway Ranch - North B,P1,Successful,inf,2022-05-10,2022-05-07,2022-05-27,~2022-05-10,2022-05-22,2022-06-01,2022-06-16,ND,ND
 34112,2022 Conaway Ranch - North A,P1,Successful,inf,2022-05-12,2022-05-10,2022-05-27,~2022-05-09,2022-05-21,2022-05-31,2022-06-17,ND,ND
@@ -137,7 +137,6 @@
 48467,2023 Kern - Canebreak Ecological Reserve 4,,No TRBL,ND,ND,ND,ND,ND,ND,ND,ND,ND,ND
 48470,2023 Kern - Headquarters 2,P1,Successful,2023-05-20,2023-05-24,2023-05-25,2023-06-12,~2023-05-27,2023-06-08,2023-06-20,2023-07-03,ND,ND
 48470,2023 Kern - Headquarters 2,P2,Successful,2023-06-23,2023-06-25,ND,2023-07-14,~2023-06-23,2023-07-05,2023-07-19,~2023-08-07,ND,ND
-48470,2023 Kern - Headquarters 2,P3,ND,ND,ND,ND,ND,ND,ND,ND,ND,ND,ND
 48747,2023 Laguna Frye Confluence A,P1,Successful,inf,2023-04-27,2023-04-22,ND,~2023-04-21,2023-05-03,2023-05-14,continuous,ND,ND
 48747,2023 Laguna Frye Confluence A,P2,Successful,2023-05-02,2023-05-12,2023-05-10,ND,~2023-05-12,2023-05-24,continuous,continuous,ND,ND
 48747,2023 Laguna Frye Confluence A,P3,Successful,2023-05-16,2023-05-25,2023-05-23,ND,~2023-05-24,~2023-06-05,continuous,ND,ND,ND
@@ -150,7 +149,7 @@
 48436,2023 Markham Ravine,P1,Successful,inf,2023-05-16,2023-05-17,2023-06-04,~2023-05-20,2023-06-01,2023-06-16,2023-06-30,ND,2023-05-23
 48446,2023 Merced NWR - Cottonwood Trail,P1,Successful,inf,inf,inf,~2023-05-28,inf,inf,inf,2023-06-08,ND,ND
 48490,2023 Merced NWR - Deadman Wetland Ditch,P1,Abandoned,inf,inf,inf,~2023-06-04,~2023-05-19,2023-05-31,ND,ND,2023-06-04,ND
-48448,2023 North Regional Pond,P1,Successful,~2023-04-07,2023-04-27,~2023-04-17,ND,~2023-04-21,~2023-05-03,2023-05-15,ND,ND,ND
+48448,2023 North Regional Pond,P1,Successful,2023-04-06,2023-04-27,~2023-04-17,ND,~2023-04-21,~2023-05-03,2023-05-15,ND,ND,ND
 48392,2023 Oregon State - Metolius Eureka Lane,P1,Successful,missed,missed,~2023-05-03,~2023-05-30,~2023-05-05,~2023-05-17,2023-05-28,2023-06-22,ND,ND
 48392,2023 Oregon State - Metolius Eureka Lane,P2,Successful,missed,missed,ND,ND,~2023-06-18,~2023-06-30,2023-07-13,ND,ND,ND
 48445,2023 Oregon State - Prineville Grimes Rd,P1,Successful,inf,2023-05-01,2023-05-02,2023-05-22,~2023-05-03,2023-05-15,2023-05-27,2023-06-13,ND,ND
