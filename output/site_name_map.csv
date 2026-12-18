@@ -37,13 +37,13 @@ Id,Name,Pretty Site Name,PMJ Male Song,PMJ Male Chorus,PMJ Female Chatter,PMJ Ha
 21688,2021 Hale Road 2,2021 Hale Road 2,2021 Hale Rd 2 MS 5.0,2021 HR2 MC01,2021 Hale Rd 2 FS01,2021 Hale Road 2 Hatchling,2021 Hale Road 2 Nestling,2021 HR 2 FC06
 11101,2021 Hay Landfill,2021 Hay Landfill,2021 HL MS,2021 HL MC01,2021 HL FS01,2021 Hay Landfill Hatchling,2021 Hay Landfill Nestling,2021 HL FC06
 24658,2021 Iron Point,2021 Iron Point,2021 IP MS 5.0,2021 IP MC01,2021 IP FS01,2021 IP Hatchling,2021 IP Nestling,2021 IP FC06
-24606,2021 Kern 1,2021 Kern 1,2021 Kern 1 MS02,2021 K1 MC01,2021 Kern 1 Female Song 01,2021 Kern 1 Hatchling,2021 Kern 1 Nestling,2021 Kern 1 FC06
-24544,2021 Kern 2,2021 Kern 2,2021 Kern 2 MS02,2021 K2 MC01,2021 K2 FS,2021 Kern 2 Hatchling,2021 Kern 2 Nestling,2021 Kern 2 FC06
-24641,2021 Kern 3,2021 Kern 3,2021 Kern 3 MS02,2021 K3 MC01,2021 Kern 3 FS01,2021 Kern 3 Hatchling,2021 Kern 3 Nestling,2021 Kern 3 FC06
-24655,2021 Kern 4,2021 Kern 4,2021 Kern4 MS01,2021 K4 MC01,2021 Kern4 Female Song 03,2021 Kern 4 Hatchling,2021 Kern 4 Nestling,2021 Kern 4 FC06
-26534,2021 Kern 5,2021 Kern 5,2021 Kern 5 K1MS02,2021 K5 MC01,2021 Kern 5 FS01,2021 Kern 5 Hatchling,2021 Kern 5 Nestling,2021 Kern 5 FC06
-26535,2021 Kern 6,2021 Kern 6,2021 Kern 6 K1MS02,2021 K6 MC01,2021 Kern 6 FS01,2021 Kern 6 Hatchling,2021 Kern 6 Nestling,2021 Kern 6 FC06
-26536,2021 Kern 7,2021 Kern 7,2021 Kern 7 K5MS02,2021 K7 MC01,2021 Kern 7 FS02,2021 Kern 7 Hatchling,2021 Kern 7 Nestling,2021 Kern 7 FC06
+24606,2021 Kern 1,2021 Kern  - Steerhead,2021 Kern 1 MS02,2021 K1 MC01,2021 Kern 1 Female Song 01,2021 Kern 1 Hatchling,2021 Kern 1 Nestling,2021 Kern 1 FC06
+24544,2021 Kern 2,2021 Kern  - Hot Spring Valley Wetland,2021 Kern 2 MS02,2021 K2 MC01,2021 K2 FS,2021 Kern 2 Hatchling,2021 Kern 2 Nestling,2021 Kern 2 FC06
+24641,2021 Kern 3,2021 Kern - Canebreak Ecological Reserve,2021 Kern 3 MS02,2021 K3 MC01,2021 Kern 3 FS01,2021 Kern 3 Hatchling,2021 Kern 3 Nestling,2021 Kern 3 FC06
+24655,2021 Kern 4,2021 Kern - Slough Channel West,2021 Kern4 MS01,2021 K4 MC01,2021 Kern4 Female Song 03,2021 Kern 4 Hatchling,2021 Kern 4 Nestling,2021 Kern 4 FC06
+26534,2021 Kern 5,2021 Kern - Hafenfeld Ranch - Blackberry - Site 3,2021 Kern 5 K1MS02,2021 K5 MC01,2021 Kern 5 FS01,2021 Kern 5 Hatchling,2021 Kern 5 Nestling,2021 Kern 5 FC06
+26535,2021 Kern 6,2021 Kern - McCutcheon Pond,2021 Kern 6 K1MS02,2021 K6 MC01,2021 Kern 6 FS01,2021 Kern 6 Hatchling,2021 Kern 6 Nestling,2021 Kern 6 FC06
+26536,2021 Kern 7,2021 Kern  - Alexander Ranch,2021 Kern 7 K5MS02,2021 K7 MC01,2021 Kern 7 FS02,2021 Kern 7 Hatchling,2021 Kern 7 Nestling,2021 Kern 7 FC06
 26432,2021 Markham Ravine,2021 Markham Ravine,2021 Markham Ravine MS 5.0,2021 MR MC01,2021 Markham Ravine FS01,2021 MR Hatchling,2021 MR Nestling,2021 MR FC06
 24252,2021 Orchard Creek,2021 Orchard Creek,2021 OC MS HL05,2021 OC MC01,2021 OC FS01,2021 OC Hatchling,2021 OC Nestling,2021 OC FC06
 24233,2021 Panoche Creek Preserve 1W,2021 Panoche Creek Marsh East A,2021 PCP1W MS04,2021 PCP W MC01,2021 PCP1W FS01,2021 PCP 1W Hatchling,2021 PCP 1W Nestling,2021 PCP1W FC06
@@ -112,7 +112,7 @@ Id,Name,Pretty Site Name,PMJ Male Song,PMJ Male Chorus,PMJ Female Chatter,PMJ Ha
 48468,2023 Hale Road Site 2,2023 Hale Road B,2023 HR2 MStyp5,2023 HR2 MC01,2023 HR2 FS01,2023 HR2 Hatchling,2023 HR2 Nestling,2023 HR2 FC06
 48457,2023 Iron Point,2023 Iron Point,2023 IP MStyp5,2023 IP MC01,2023 IP FS01,2023 IP Hatchling,2023 IP Nestling,2023 IP FC06
 48434,2023 Kentucky Lateral,2023 Kentucky Lateral,2023 KL MStyp5,2023 KL MC01,2023 KL FS01,2023 KL Hatchling,2023 KL Nestling,2023 KL FC06
-48467,2023 Kern - Canebreak Ecological Reserve 4,2023 Kern - Canebreak Ecological Reserve 4,2023 Kern CB MStyp5,2023 Kern CB MC01,2023 Kern CB FS01,2023 Kern CB Hatchling,2023 Kern CB Nestling,2023 Kern CB FC06
+48467,2023 Kern - Canebreak Ecological Reserve 4,2023 Kern - Canebreak Ecological Reserve,2023 Kern CB MStyp5,2023 Kern CB MC01,2023 Kern CB FS01,2023 Kern CB Hatchling,2023 Kern CB Nestling,2023 Kern CB FC06
 48470,2023 Kern - HQ2,2023 Kern - Headquarters 2,2023 Kern HQ2 MS01,2023 Kern HQ2 MC01,2023 Kern HQ2 FS01,2023 Kern HQ2 Hatchling,2023 Kern HQ2 Nestling,2023 Kern HQ2 FC06
 48459,2023 Laguna Fry Confluence - 45 Sump,2023 45 Sump,2023 LC 45 MStyp5,2023 LFC 45 sump MC01,2023 LC 45 FS01,2023 LFC 45 Sump Hatchling,2023 LFC 45 Sump Nestling,2023 LC 45 FC06
 48465,2023 Laguna Fry Confluence - Site 1,2023 Laguna Frye Confluence 3,2023 LC S1 MStyp5,2023 LFC Site 1 MC01,2023 LC S1 FS01,2023 LFC1 Hatchling,2023 LCS1 Nestling,2023 LC S1 FC06
@@ -125,7 +125,7 @@ Id,Name,Pretty Site Name,PMJ Male Song,PMJ Male Chorus,PMJ Female Chatter,PMJ Ha
 48397,2023 OR Dizney Rd,2023 Oregon State - Warm Springs Dizney Lane,2023 OR Dizney Rd MS04,2023 OR Dizney MC01,2023 OR Dizney Rd FS01,2023 OR Dizney Hatchling,2023 OR Dizney Nestling,2023 OR DR local FBC02
 48392,2023 OR Eureka Rd,2023 Oregon State - Metolius Eureka Lane,2023 OR ER MS04,2023 OR Eureka MC01,2023 OR ER FS01,2023 OR Eureka Hatchling,2023 OR Eureka Nestling,2023 OR Eureka Rd FC06
 48445,2023 OR Prineville North,2023 Oregon State - Prineville Grimes Rd,2023 OR PN MS04,2023 OR PN MC01,2023 OR PN FS01,2023 OR PN Hatchling,2023 OR PN Nestling,2023 OR PN FC06
-48796,2023 Panoche Creek Preserve - Corrals NW,2023 Panoche Creek Preserve - Corrals North West,2023 PCP NW MStyp5,2023 PCP Corrals NW MC01,2023 PCP NW FS01,2023 PCP NW Hatchling,2023 PCP NW Nestling,2023 PCP NW FC06
+48796,2023 Panoche Creek Preserve - Corrals NW,2023 Panoche Creek Preserve - Corrals Northwest,2023 PCP NW MStyp5,2023 PCP Corrals NW MC01,2023 PCP NW FS01,2023 PCP NW Hatchling,2023 PCP NW Nestling,2023 PCP NW FC06
 48797,2023 Panoche Creek Preserve - Corrals SE,2023 Panoche Creek Preserve - Corrals Southeast,2023 PCP SE MStyp5,2023 -PCP Corrals SE MC01,2023 PCP SE FS01,2023 PCP SE Hatchling,2023 PCP SE Nestling,2023 PCP SE FC06
 48440,2023 Peterson Ranch Pond - East,2023 Petersen Ranch Pond - East,2023 PRP E MS01,2023 PRP E MC01,2023 PRP E FS01,2023 PRP-E Hatchling,2023 PRP-E Nestling,2023 PRP E FC06
 48461,2023 Peterson Ranch Pond - West,2023 Petersen Ranch Pond - West,2023 PRP W MStyp5,2023 PRP W MC01,2023 PRP W FS01,2023 PRP-W Hatchling,2023 PRP-W Nestling,2023 PRP W FC06
@@ -151,7 +151,7 @@ Id,Name,Pretty Site Name,PMJ Male Song,PMJ Male Chorus,PMJ Female Chatter,PMJ Ha
 65453,2024 Colusa NWR T27.1,2024 Colusa NWR T27 - Levee Between T1 and T2,2024 CNWR T27.1 MStyp5,2024 CNWR 27.1 MC01,2024 CNWR T27.1 FS01,2024 CNWR T27.1 Hatchling,2024 CNWR T27.1 Nestling,2024 CNWR T27.1 FC06
 65454,2024 Colusa NWR T27.2,2024 Colusa NWR T27 - Levee South of T2,2024 CNWR T27.2 MStyp5,2024 CNWR T27.2 MC01,2024 CNWR T27.2 FS01,2024 CNWR T27.2 Hatchling,2024 CNWR T27.2 Nestling,2024 CNWR T27.2 FC06
 63115,2024 Dublin Ranch Preserve - Lin Livermore Conservation Area,2024 Dagnino Pond,2024 DRP-LL MStyp5,2024 DRP- LL MC01,2024 DRP - LL FS01,2024 DRP - LL Hatchling,2024 DRP - LL Nestling,2024 DRP - LL FC06
-65456,2024 Kern 1 - check lat lon,2024 Kern 1,2024 Kern 1 MStyp5,2024 Kern 1 MC01,2024 Kern 1 FS01,2024 Kern 1 Hatchling,2024 Kern 1 Nestling,2024 Kern 1 FC06
+65456,2024 Kern 1 - check lat lon,2024 Kern,2024 Kern 1 MStyp5,2024 Kern 1 MC01,2024 Kern 1 FS01,2024 Kern 1 Hatchling,2024 Kern 1 Nestling,2024 Kern 1 FC06
 63044,2024 Los Vaqueros Reservoir,2024 Los Vaqueros Playa,2024 LVR MStyp5,2024 LVR MC01,2024 LVR FS01,2024 LVR Hatchling,2024 LVR Nestling,2024 LVR FC06
 63085,2024 Markham Ravine 1,2024 Markham Ravine 3 A,2024 MR1 MStyp5,2024 MR1 MC01,2024 MR1 FS01,2024 MR1 Hatchling,2024 MR1 Nestling,2024 MR1 FC06
 63088,2024 Markham Ravine 2,2024 Markham Ravine 3 B,2024 MR2 MStyp5,2024 MR2 MC01,2024 MR2 FS01,2024 MR2 Hatchling,2024 MR2 Nestling,2024 MR2 FC06

@@ -741,12 +741,6 @@ def parse_distance_to_colony_metric(val: str) -> str:
     no_unit_val = no_unit_val.replace("m", "")
     if INT_RE.match(no_unit_val):
         return no_unit_val
-
-    #TODO any other distance processing?
-    # if range_match := RANGE_RE.match(stripped_val):
-    #     low, high = int(range_match.group(1)), int(range_match.group(2))
-    #     midpoint = (low + high) // 2
-    #     return str(midpoint)
         
     return "error"
 
@@ -765,7 +759,7 @@ def build_public_tables(site_info_df: pd.DataFrame, data_df: pd.DataFrame):
         "Substrate", "ecoregion", 
         "Altitude", "Latitude", "Longitude",
         "skip", 
-        "breeding_group_id", "is_primary_in_breeding_group", "redundant_of_aru_id", "coordinate_status"
+        "breeding_group_id", "is_primary_in_breeding_group", "redundant_of_aru_id", "coordinate_status",
     ]
 
     data_cols_needed = [
@@ -774,7 +768,8 @@ def build_public_tables(site_info_df: pd.DataFrame, data_df: pd.DataFrame):
         "fcabs_accpt", "fcabe_accpt", 
         "inc_onset", "brood_onset", 
         "flgd_onset", "dispersal", 
-        "abandon","partial_abandon"
+        "abandon","partial_abandon",
+        "ss_derivation", "io_derivation", "bo_derivation", "fo_derivation", "fd_derivation",
     ]
 
     # Subset dataframes to avoid mutating original data
@@ -882,7 +877,7 @@ def build_public_tables(site_info_df: pd.DataFrame, data_df: pd.DataFrame):
         "distance_to_colony", "approx_colony_size", 
         "altitude", "latitude", "longitude",
         "substrate", "ecoregion",
-        "breeding_group_id", "is_primary_in_breeding_group", "redundant_of_aru_id", "coordinate_status"
+        "breeding_group_id", "is_primary_in_breeding_group", "redundant_of_aru_id", "coordinate_status",
     ]
     breeding_data_df = breeding_data_df[breeding_data_cols].copy()
 
@@ -894,6 +889,7 @@ def build_public_tables(site_info_df: pd.DataFrame, data_df: pd.DataFrame):
         "incubation_onset", "brooding_onset", 
         "fledging_onset", "fledgling_dispersal", 
         "abandon_date", "partial_abandon_date",
+        "ss_derivation", "io_derivation", "bo_derivation", "fo_derivation", "fd_derivation",
     ]
     accepted_chronology_df = accepted_chronology_df[accepted_chronology_cols].copy()
 
@@ -903,7 +899,7 @@ def build_public_tables(site_info_df: pd.DataFrame, data_df: pd.DataFrame):
         "distance_to_colony", "approx_colony_size", 
         "altitude", "latitude", "longitude",
         "substrate", "ecoregion",
-        "breeding_group_id", "is_primary_in_breeding_group", "redundant_of_aru_id", "coordinate_status"
+        "breeding_group_id", "is_primary_in_breeding_group", "redundant_of_aru_id", "coordinate_status",
     ]
     metadata_df = metadata_df[metadata_cols].copy()
 
