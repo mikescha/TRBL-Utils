@@ -457,6 +457,7 @@ def load_accepted_results_from_csv() -> pd.DataFrame:
 
 
 def load_ARI_score_from_csv() -> pd.DataFrame:
+    #TODO need to specify which path, given that the metrics file can be in a variety of folders
     df_ARI = pd.read_csv(METRICS_FILE)
     
     return df_ARI

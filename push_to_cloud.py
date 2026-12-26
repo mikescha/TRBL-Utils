@@ -32,7 +32,9 @@ def make_site_pulse_column(df: pd.DataFrame) -> pd.DataFrame:
     pulse_str = df_copy['pulse'].astype(str)
 
     # 2. Build full string, then replace with just 'site' if pulse is 'no_pulse'
-    site_pulse_vals = (site_str + ' ' + pulse_str).mask((pulse_str == 'no_pulse') | (pulse_str == 'nan'), site_str)
+    site_pulse_vals = (site_str + ' ' + pulse_str).mask(
+        (pulse_str == 'no_pulse') | (pulse_str == 'nan') | pd.isna(pulse_str),
+        site_str)
 
     # 3. Drop the original cols
     df_copy = df_copy.drop(columns=['site', 'pulse'])
@@ -67,7 +69,7 @@ def load_automated_results_from_csv(dir:Path = DEFAULT_AUTOMATED_RESULTS_DIR) ->
 
     cols_to_keep = [
         "site","pulse",
-        "settlement_start","settlement_end",
+        "settlement_start","settlement_end", "female_chatter_onset","female_chatter_end",
         "incubation_onset","brooding_onset","fledging_onset","fledgling_dispersal"
     ]
     df_main_cols = df_all_data[cols_to_keep].copy()
@@ -77,8 +79,9 @@ def load_automated_results_from_csv(dir:Path = DEFAULT_AUTOMATED_RESULTS_DIR) ->
     return df_final
 
 
-def load_metrics_from_csv() -> pd.DataFrame:
-    df_metrics = pd.read_csv(METRICS_FILE)
+def load_metrics_from_csv(dir:Path = DEFAULT_AUTOMATED_RESULTS_DIR) -> pd.DataFrame:
+    file_path = dir / METRICS_FILE
+    df_metrics = pd.read_csv(file_path)
     df_final = make_site_pulse_column(df_metrics)
     return df_final
 
@@ -274,17 +277,24 @@ def push_via_webhook(df: pd.DataFrame, sheet_name: str = ""):
 
 
 if __name__ == "__main__":
-    latest_results_dir = Path(
-        "C:\\Users\\mikes\\GitHub\\TRBL-Breeding-Stages-Final\\outputs\\publication"
-        #"C:\\Users\\mikes\\GitHub\\TRBL-Breeding-Stages-Final\\outputs\\data_review_20261201\\candidate\\publication"
+    publication_dir = Path(
+        #"C:\\Users\\mikes\\GitHub\\TRBL-Breeding-Stages-Final\\outputs\\publication",
+        "C:\\Users\\mikes\\GitHub\\TRBL-Breeding-Stages-Final\\outputs\\accepted_refresh\\20261221\\run_kf8mc6hv\\publication"
     )
+    metrics_dir = Path(
+        #"C:\\Users\\mikes\\GitHub\\TRBL-Breeding-Stages-Final\\outputs\\metrics",
+        "C:\\Users\\mikes\\GitHub\\TRBL-Breeding-Stages-Final\\outputs\\accepted_refresh\\20261221\\run_kf8mc6hv\\metrics"
+    )
+
+    latest_results_dir = publication_dir
+    latest_metrics_dir = metrics_dir
+
     df_results = load_automated_results_from_csv(dir=latest_results_dir)
-
     # with no sheet name parameter, the script will automatically use today's date as the sheet name
-    push_via_webhook(df_results)
-
-    # df_metrics = load_metrics_from_csv()
-    # push_via_webhook(df_metrics, sheet_name="metrics")
+    push_via_webhook(df_results, sheet_name="automated_results")
+    
+    df_metrics = load_metrics_from_csv(dir=latest_metrics_dir)
+    push_via_webhook(df_metrics, sheet_name="metrics")
 
     # df_activity_blocks = load_activity_blocks_from_csv(dir=latest_results_dir, ab_type=FEMALE_CHATTER)
     # df_used_activity_blocks = load_used_activity_blocks_from_csv(

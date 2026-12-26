@@ -35,9 +35,7 @@ OLD_ALL_FILE_FOR_STREAMLIT_APP = Path(
     r"C:\Users\mikes\GitHub\TRBLSummarizer\TRBLSummarizer\Data\TRBL Analysis tracking - All.csv"
 )
 
-METRICS_FILE = Path(
-    "C:\\Users\\mikes\\GitHub\\TRBL-Breeding-Stages-Final\\outputs\\metrics\\trbl_breeding_metrics.csv"
-)
+METRICS_FILE = "trbl_breeding_metrics.csv"
 
 SHARING_OUTPUT_DIR = Path(r"G:\My Drive\TRBL for Wendy GDrive")
 

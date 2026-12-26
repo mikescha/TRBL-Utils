@@ -67,7 +67,7 @@
 34115,2022 Conaway Ranch Reservoir,2022-05-09 10:10,2022-06-28 06:40,Unknown,Unknown,10.02,38.646,-121.694,Himalayan blackberry,Central California Valley,,,,accurate
 34111,2022 Conaway New Easement Pond West,2022-05-11 10:20,2022-06-13 08:20,No Colony,No Colony,9.23,38.63886,-121.70872,"Cattails, bulrush",Central California Valley,,,,accurate
 34112,2022 Conaway Ranch - North A,2022-05-04 11:00,2022-06-28 06:50,5,15000,8.23,38.6547,-121.686,"Cattails, Himalayan blackberry, willow",Central California Valley,2022_conaway_north,TRUE,,check - attached to the valve
-34113,2022 Conaway Ranch - North B,2022-05-04 10:50,2022-06-28 06:50,5,15000,8.23,38.6547,-121.686,"Cattails, Himalayan blackberry, willow",Central California Valley,2022_conaway_north,FALSE,,"check - attached to the sign ""organic farm, please do not spray"""
+34113,2022 Conaway Ranch - North B,2022-05-04 10:50,2022-06-28 06:50,5,15000,8.23,38.6547,-121.686,"Cattails, Himalayan blackberry, willow",Central California Valley,2022_conaway_north,FALSE,34112,"check - attached to the sign ""organic farm, please do not spray"""
 34078,2022 Denverton Creek,2022-02-13 14:20,2022-08-20 16:40,125,1000,12.77,38.241,-121.888,Himalayan blackberry,Central California Valley,,,,accurate
 34118,2022 Virginia at Ostrom A,2022-04-24 12:40,2022-06-06 13:20,20,5000,19.78,39.07692,-121.49425,Himalayan blackberry,,2022_foley_ranch,TRUE,,check - under tall willows
 34119,2022 Virginia at Ostrom B,2022-04-24 13:00,2022-06-06 13:40,20,5000,19.78,39.07692,-121.49425,Himalayan blackberry,,2022_foley_ranch,FALSE,,"check - attached to a stake near an isolated willow, south end of the property"
@@ -83,7 +83,7 @@
 34072,2022 Paicines Ranch - Teal Pond B,2022-04-11 13:20,2022-08-03 17:40,3,4000,192.26,36.713547,-121.295711,"Bulrush, cattails","California Coastal Sage, Chaparral, and Oak Woodlands",2022_paicines,TRUE,,accurate
 52597,2022 Panoche Creek Preserve Location 3,2022-03-18 10:20,2022-06-23 10:00,10,4500,207.06,36.588984,-120.586129,Cattails,Central California Valley,,,,accurate
 52598,2022 Panoche Creek Marsh East 1,2022-03-22 17:20,2022-04-14 10:20,10,4500,318.91,36.591,-120.769,Cattails,,,,,check
-34130,2022 Panoche Creek Marsh East 2,2022-04-14 11:20,2022-06-23 10:00,10,4500,318.91,36.591,-120.769,Cattails,,,,,check
+34130,2022 Panoche Creek Marsh East 2,2022-04-14 11:20,2022-06-23 10:00,10,4500,318.91,36.588767,-120.785375,Cattails,,,,,check
 34012,2022 Plumas Arboga 6 East,2022-05-04 13:30,2022-06-28 08:40,15,9000,18.45,39.037433,-121.534099,Himalayan blackberry,Central California Valley,2022_plumas,TRUE,,accurate
 34013,2022 Plumas Arboga 6 West,2022-05-11 11:50,2022-06-28 08:50,1,9000,18.18,39.037372,-121.536708,Himalayan blackberry,Central California Valley,2022_plumas,FALSE,,accurate
 34131,2022 Private Site 1,2022-04-19 12:00,2022-06-03 11:20,5,35000,93.53,37.184006,-120.551389,Triticale,,,,,accurate
@@ -102,8 +102,8 @@
 58629,2023 Colusa NWR T27 - Levee South of T2,2023-06-01 10:00,2023-08-01 10:20,5,23000,13.49,39.1375,-122.028056,"Bulrush, cattails",Central California Valley,,,,accurate
 48473,2023 Conaway Ranch Headquarters,2023-05-24 13:00,2023-07-05 12:00,30,5000,6.34,38.6478,-121.6682,Himalayan blackberry,Central California Valley,,,,accurate
 48474,2023 Conaway Ranch NE,2023-05-26 10:00,2023-07-11 10:40,3,9000,7.51,38.65345,-121.67035,Himalayan blackberry,Central California Valley,,,,accurate
-48477,2023 Conaway Ranch - North A,2023-06-08 11:20,2023-07-13 09:40,5,10000,9.37,38.651234,-121.686707,"Himalayan blackberry, cattails",Central California Valley,,,,accurate
-48476,2023 Conaway Ranch - North B,2023-06-13 11:40,2023-07-27 10:20,5,10000,8.19,38.65458,-121.685458,"Himalayan blackberry, cattails",Central California Valley,,,,accurate
+48477,2023 Conaway Ranch - North A,2023-06-08 11:20,2023-07-13 09:40,5,10000,9.37,38.651234,-121.686707,"Himalayan blackberry, cattails",Central California Valley,2023_conaway_north,FALSE,,accurate
+48476,2023 Conaway Ranch - North B,2023-06-13 11:40,2023-07-27 10:20,5,10000,8.19,38.65458,-121.685458,"Himalayan blackberry, cattails",Central California Valley,2023_conaway_north,TRUE,,accurate
 48462,2023 Denverton Creek,2023-03-12 17:00,2023-07-31 12:20,125,1000,12.77,38.241,-121.888,Himalayan blackberry,Central California Valley,,,,accurate
 48454,2023 Delevan NWR T43-1,2023-05-16 10:20,2023-07-18 12:40,No Colony,No Colony,18.61,39.278667,-122.104483,"Bulrush, cattails, Himalayan blackberry",Central California Valley,,,,accurate
 48877,2023 Delevan NWR T43-2,2023-05-16 09:40,2023-09-16 00:40,No Colony,No Colony,17.84,39.278494,-122.098,"Bulrush, cattails, Himalayan blackberry",Central California Valley,,,,accurate
