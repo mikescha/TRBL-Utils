@@ -1,9 +1,3 @@
 site,column,value,issue
-2018 Rush Ranch P1,ss_auto,,Value can not be empty
-2018 Rush Ranch P1,se_auto,,Value can not be empty
-2018 Rush Ranch P1,is_auto,,Value can not be empty
-2018 Rush Ranch P1,hatch_auto,,Value can not be empty
-2018 Rush Ranch P1,fo_auto,,Value can not be empty
-2018 Rush Ranch P1,fd_auto,,Value can not be empty
-2019 Colusa NWR T27 - Levee North of T1 P2,fd_auto,,Value can not be empty
-2023 Los Vaqueros Playa P2,ss_accpt,continuous,Value is 'continuous' but se_accpt in P1 is not.
+2021 Kern - Hafenfeld Ranch - Blackberry - Site 3 P1,fcabe_auto,continuous,Site has only one pulse; value cannot be 'continuous'
+2021 Kern - Hafenfeld Ranch - Blackberry - Site 3 P1,fd_auto,continuous,Site has only one pulse; value cannot be 'continuous'

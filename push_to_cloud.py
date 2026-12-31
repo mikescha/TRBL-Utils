@@ -278,12 +278,12 @@ def push_via_webhook(df: pd.DataFrame, sheet_name: str = ""):
 
 if __name__ == "__main__":
     publication_dir = Path(
-        #"C:\\Users\\mikes\\GitHub\\TRBL-Breeding-Stages-Final\\outputs\\publication",
-        "C:\\Users\\mikes\\GitHub\\TRBL-Breeding-Stages-Final\\outputs\\accepted_refresh\\20261221\\run_kf8mc6hv\\publication"
+        "C:\\Users\\mikes\\GitHub\\TRBL-Breeding-Stages-Final\\outputs\\publication",
+        #"C:\\Users\\mikes\\GitHub\\TRBL-Breeding-Stages-Final\\outputs\\accepted_refresh\\20261221\\run_kf8mc6hv\\publication"
     )
     metrics_dir = Path(
-        #"C:\\Users\\mikes\\GitHub\\TRBL-Breeding-Stages-Final\\outputs\\metrics",
-        "C:\\Users\\mikes\\GitHub\\TRBL-Breeding-Stages-Final\\outputs\\accepted_refresh\\20261221\\run_kf8mc6hv\\metrics"
+        "C:\\Users\\mikes\\GitHub\\TRBL-Breeding-Stages-Final\\outputs\\metrics",
+        #"C:\\Users\\mikes\\GitHub\\TRBL-Breeding-Stages-Final\\outputs\\accepted_refresh\\20261221\\run_kf8mc6hv\\metrics"
     )
 
     latest_results_dir = publication_dir
